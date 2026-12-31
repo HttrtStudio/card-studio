@@ -1,0 +1,3818 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+	   <title>Студия Коллекционера</title>
+<style>
+  :root {
+    --bg-studio: #0b0f17;
+    --mat-bg: linear-gradient(160deg, #131926 0%, #192132 50%, #101520 100%);
+    --mat-border: rgba(255, 255, 255, 0.1);
+    --panel-bg: #141a26;
+    --panel-border: rgba(255, 255, 255, 0.1);
+    --lime: #84cc16;
+    --green-grad: linear-gradient(90deg, #22c55e, #84cc16);
+    --gold: #fbbf24;
+    --cyan: #00f2fe;
+    --text-main: #f3f4f6;
+    --text-muted: #9ca3af;
+  }
+
+  body[data-theme="stadium"] { --bg-studio: #071913; }
+  body[data-theme="goldin"] { --bg-studio: #171209; --panel-border: rgba(251, 191, 36, 0.35); }
+  body[data-theme="champion"] { --bg-studio: #1f1605; --panel-border: rgba(251, 191, 36, 0.55); }
+
+  .studio-mat[data-mat="carbon"] { --mat-bg: linear-gradient(160deg, #131926 0%, #1a2234 100%); --mat-border: rgba(132, 204, 22, 0.35); }
+  .studio-mat[data-mat="ARG"] { --mat-bg: linear-gradient(160deg, #0d2b45 0%, #1d5b8c 100%); --mat-border: #74acdf; }
+  .studio-mat[data-mat="FRA"] { --mat-bg: linear-gradient(160deg, #0f1b3d 0%, #1d3575 100%); --mat-border: #3b82f6; }
+  .studio-mat[data-mat="ESP"] { --mat-bg: linear-gradient(160deg, #3b0d11 0%, #6b141a 100%); --mat-border: #f59e0b; }
+  .studio-mat[data-mat="BRA"] { --mat-bg: linear-gradient(160deg, #0b331c 0%, #13542e 100%); --mat-border: #facc15; }
+  .studio-mat[data-mat="ENG"] { --mat-bg: linear-gradient(160deg, #1b2234 0%, #3d1218 100%); --mat-border: #f87171; }
+  .studio-mat[data-mat="POR"] { --mat-bg: linear-gradient(160deg, #380e13 0%, #113320 100%); --mat-border: #10b981; }
+  .studio-mat[data-mat="GER"] { --mat-bg: linear-gradient(160deg, #141414 0%, #332708 100%); --mat-border: #fbbf24; }
+  .studio-mat[data-mat="NED"] { --mat-bg: linear-gradient(160deg, #3d1c08 0%, #78350f 100%); --mat-border: #f97316; }
+  .studio-mat[data-mat="WLD"] { --mat-bg: linear-gradient(160deg, #191636 0%, #2e2466 100%); --mat-border: #8b5cf6; }
+  .studio-mat[data-mat="LEG"] { --mat-bg: linear-gradient(160deg, #2b2109 0%, #4a3810 100%); --mat-border: #fbbf24; }
+  .studio-mat[data-mat="ARS"] { --mat-bg: linear-gradient(160deg, #450a0a 0%, #991b1b 100%); --mat-border: #ef4444; }
+  .studio-mat[data-mat="MCI"] { --mat-bg: linear-gradient(160deg, #0c2d48 0%, #1d5b8c 100%); --mat-border: #6cabdd; }
+  .studio-mat[data-mat="LIV"] { --mat-bg: linear-gradient(160deg, #450a0a 0%, #0f3d3e 100%); --mat-border: #c8102e; }
+  .studio-mat[data-mat="CHE"] { --mat-bg: linear-gradient(160deg, #0a1f44 0%, #034694 100%); --mat-border: #60a5fa; }
+  .studio-mat[data-mat="MUN"] { --mat-bg: linear-gradient(160deg, #3b0909 0%, #7f1d1d 100%); --mat-border: #fbbf24; }
+  .studio-mat[data-mat="TOT"] { --mat-bg: linear-gradient(160deg, #0f172a 0%, #1e293b 100%); --mat-border: #f8fafc; }
+  .studio-mat[data-mat="AVL"] { --mat-bg: linear-gradient(160deg, #2e0618 0%, #581c38 100%); --mat-border: #95bfe5; }
+  .studio-mat[data-mat="NEW"] { --mat-bg: linear-gradient(160deg, #09090b 0%, #27272a 100%); --mat-border: #e5e7eb; }
+  .studio-mat[data-mat="BHA"] { --mat-bg: linear-gradient(160deg, #082f49 0%, #0369a1 100%); --mat-border: #facc15; }
+  .studio-mat[data-mat="LEE"] { --mat-bg: linear-gradient(160deg, #172554 0%, #1e3a8a 100%); --mat-border: #fde047; }
+  .studio-mat[data-mat="prizm_neon"] { --mat-bg: linear-gradient(160deg, #13112b 0%, #0e2d38 100%); --mat-border: #00f2fe; }
+  .studio-mat[data-mat="champion_100"] { --mat-bg: radial-gradient(circle, #523b08 0%, #1c1303 100%); --mat-border: #fbbf24; }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100vh;
+    background: var(--bg-studio);
+    color: var(--text-main);
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  #app {
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 10px 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .start-screen {
+    position: fixed;
+    inset: 0;
+    background: #0b0f17;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .start-screen.hidden { display: none; }
+
+  .start-card {
+    width: 100%;
+    max-width: 430px;
+    background: #131926;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 18px;
+    padding: 26px 20px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.85);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .start-input {
+    width: 100%;
+    background: #0b0f17;
+    border: 1.5px solid rgba(255,255,255,0.14);
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    outline: none;
+  }
+  .start-input:focus { border-color: var(--lime); }
+
+  .start-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: var(--green-grad);
+    color: #091506;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(132, 204, 22, 0.35);
+  }
+
+  .top-hud {
+    position: sticky;
+    top: 6px;
+    z-index: 40;
+    background: rgba(20, 26, 38, 0.96);
+    border: 1px solid var(--panel-border);
+    border-radius: 14px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+  }
+
+  .hud-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .brand-logo {
+    background: var(--green-grad);
+    color: #091506;
+    font-weight: 900;
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 6px;
+  }
+
+  .coins-box {
+    background: rgba(251, 191, 36, 0.16);
+    border: 1px solid rgba(251, 191, 36, 0.5);
+    color: var(--gold);
+    font-weight: 800;
+    font-size: 13px;
+    padding: 4px 9px;
+    border-radius: 8px;
+  }
+
+  .icon-btn {
+    background: #1b2232;
+    border: 1px solid rgba(255,255,255,0.12);
+    color: #fff;
+    height: 30px;
+    padding: 0 8px;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .shop-trigger {
+    background: var(--green-grad);
+    color: #091506;
+    border: none;
+    font-weight: 900;
+  }
+
+  .supplies-pill {
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    background: #0d121c;
+    border: 1px solid rgba(255,255,255,0.07);
+    padding: 4px 8px;
+    border-radius: 8px;
+    font-size: 11px;
+    color: #cbd5e1;
+  }
+
+  .nav-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    background: #0d121c;
+    padding: 4px;
+    border-radius: 10px;
+  }
+
+  .nav-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-muted);
+    padding: 6px 4px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .nav-btn.active {
+    background: #1b2436;
+    color: #fff;
+    border-color: var(--lime);
+  }
+
+  .nav-badge {
+    background: var(--gold);
+    color: #111;
+    font-size: 9.5px;
+    font-weight: 900;
+    padding: 0 5px;
+    border-radius: 99px;
+  }
+
+  .studio-mat {
+    flex: 1;
+    min-height: 420px;
+    background: var(--mat-bg);
+    border: 1.5px solid var(--mat-border);
+    border-radius: 16px;
+    padding: 12px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mat-watermark {
+    text-align: center;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: rgba(255,255,255,0.16);
+    margin-top: auto;
+    padding-top: 10px;
+  }
+
+  .view-section { display: none; flex-direction: column; width: 100%; }
+  .view-section.active { display: flex; }
+
+  .bottom-bar {
+    position: sticky;
+    bottom: 6px;
+    z-index: 40;
+    background: rgba(20, 26, 38, 0.96);
+    border: 1px solid var(--panel-border);
+    border-radius: 12px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    backdrop-filter: blur(10px);
+  }
+
+  #bottom-left-info { display: none; }
+  #bottom-actions { display: flex; gap: 6px; width: 100%; }
+  #bottom-actions .btn { flex: 1; justify-content: center; }
+
+  .btn {
+    padding: 9px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(255,255,255,0.14);
+    background: #1b2232;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-primary { background: #2563eb; border-color: #60a5fa; }
+  .btn-gold { background: #d97706; border-color: #fbbf24; }
+  .btn-emerald { background: #059669; border-color: #34d399; }
+
+  .card-wrap {
+    width: 192px;
+    height: 270px;
+    perspective: 1000px;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .card-wrap.mini { width: 132px; height: 186px; }
+
+  .card-3d {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+    transition: transform 0.5s ease;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  .card-3d.flipped { transform: rotateY(180deg); }
+
+  .card-face, .card-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.75);
+  }
+
+  .card-face {
+    transform: rotateY(0deg);
+    z-index: 2;
+    border: 2.5px solid #cbd5e1;
+    background: #181c24;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-back {
+    transform: rotateY(180deg);
+    z-index: 1;
+    border: 2.5px solid #64748b;
+    background: linear-gradient(160deg, #1b202c, #0f1219);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-size: 10.5px;
+    color: #d1d5db;
+  }
+
+  .par-silver .card-face { border-color: #ffffff; box-shadow: 0 0 18px rgba(255,255,255,0.45); }
+  .par-rwb .card-face { border-color: #ef4444; box-shadow: 0 0 18px rgba(59, 130, 246, 0.5); }
+  .par-green_pulsar .card-face { border-color: #22c55e; box-shadow: 0 0 20px rgba(34, 197, 94, 0.55); }
+  .par-blue_199 .card-face { border-color: #3b82f6; box-shadow: 0 0 20px rgba(59, 130, 246, 0.6); }
+  .par-tiger .card-face { border-color: #f97316; box-shadow: 0 0 22px rgba(249, 115, 22, 0.65); }
+  .par-peacock .card-face { border-color: #14b8a6; box-shadow: 0 0 22px rgba(20, 184, 166, 0.65); }
+  .par-purple_75 .card-face { border-color: #a855f7; box-shadow: 0 0 22px rgba(168, 85, 247, 0.65); }
+  .par-choice_red_49 .card-face { border-color: #dc2626; box-shadow: 0 0 24px rgba(220, 38, 38, 0.7); }
+  .par-mojo_25 .card-face { border-color: #f59e0b; box-shadow: 0 0 26px rgba(245, 158, 11, 0.75); }
+  .par-gold_10 .card-face { border-color: #fbbf24; box-shadow: 0 0 30px rgba(251, 191, 36, 0.9); }
+  .par-green_5 .card-face { border-color: #10b981; box-shadow: 0 0 32px rgba(16, 185, 129, 0.95); }
+  .par-black_1 .card-face, .par-nebula_1 .card-face, .par-auto_1 .card-face {
+    border-color: #fbbf24;
+    box-shadow: 0 0 36px rgba(251, 191, 36, 0.95), 0 0 14px #ec4899;
+  }
+  .par-color_blast .card-face { border-color: #ffffff; box-shadow: 0 0 32px rgba(0, 242, 254, 0.9); }
+  .par-manga .card-face { border-color: #f3f4f6; box-shadow: 0 0 28px rgba(255, 255, 255, 0.75); }
+  .par-stained_glass .card-face { border-color: #c084fc; box-shadow: 0 0 30px rgba(192, 132, 252, 0.9); }
+
+  .holo-sheen {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    mix-blend-mode: color-dodge;
+    opacity: 0.65;
+    background: linear-gradient(125deg, transparent 18%, rgba(255,255,255,0.48) 45%, rgba(0,242,254,0.42) 52%, rgba(236,72,153,0.42) 58%, transparent 82%);
+    background-size: 200% 200%;
+    animation: holoMove 3s ease-in-out infinite;
+    z-index: 4;
+  }
+  @keyframes holoMove {
+    0% { background-position: 0% 0%; }
+    50% { background-position: 100% 100%; }
+    100% { background-position: 0% 0%; }
+  }
+
+    /* --- ЧЁТКАЯ ВИЗУАЛИЗАЦИЯ ЗАЩИТЫ КАРТ --- */
+  .prot-sleeve::after {
+    content: "SLEEVE";
+    position: absolute;
+    inset: -3px;
+    border-radius: 13px;
+    border: 2px solid rgba(255, 255, 255, 0.75);
+    background: linear-gradient(135deg, rgba(255,255,255,0.22) 0%, transparent 38%, rgba(255,255,255,0.12) 100%);
+    box-shadow: inset 0 0 8px rgba(255,255,255,0.35);
+    font-size: 7px;
+    font-weight: 900;
+    color: rgba(255,255,255,0.85);
+    padding: 2px 6px;
+    pointer-events: none;
+    z-index: 8;
+  }
+  .prot-sleeve_toploader::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    pointer-events: none;
+    z-index: 7;
+  }
+  .prot-sleeve_toploader::after {
+    content: "ULTRA PRO • SLEEVE + TOPLOADER";
+    position: absolute;
+    inset: -6px;
+    border-radius: 15px;
+    border: 4px solid rgba(96, 165, 250, 0.92);
+    background: linear-gradient(135deg, rgba(186, 230, 253, 0.25) 0%, transparent 42%, rgba(59, 130, 246, 0.16) 100%);
+    box-shadow: 0 0 14px rgba(59, 130, 246, 0.55), inset 0 0 10px rgba(191, 219, 254, 0.45);
+    font-size: 6.5px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    color: #eff6ff;
+    text-shadow: 0 1px 2px #000;
+    text-align: center;
+    padding-top: 1px;
+    pointer-events: none;
+    z-index: 8;
+  }
+  .prot-onetouch::before {
+    content: "🧲";
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, #fde047, #d97706);
+    border: 1.5px solid #fff;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    font-size: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.8);
+    z-index: 9;
+    pointer-events: none;
+  }
+  .prot-onetouch::after {
+    content: "ONE-TOUCH UV";
+    position: absolute;
+    inset: -7px;
+    border-radius: 16px;
+    border: 4.5px solid #fbbf24;
+    background: linear-gradient(135deg, rgba(254, 240, 138, 0.24) 0%, transparent 38%, rgba(245, 158, 11, 0.18) 100%);
+    box-shadow: 0 0 18px rgba(251, 191, 36, 0.65), inset 0 0 12px rgba(251, 191, 36, 0.45);
+    font-size: 6.5px;
+    font-weight: 900;
+    color: #fef08a;
+    text-shadow: 0 1px 2px #000;
+    text-align: right;
+    padding: 2px 7px;
+    pointer-events: none;
+    z-index: 8;
+  }
+  
+  .table-header { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+  .table-area { display: flex; justify-content: center; padding: 8px 0; }
+
+  .pack-visual {
+    width: 200px;
+    height: 305px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #1e293b, #090d16);
+    border: 2.5px solid var(--lime);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.8), 0 0 28px rgba(132, 204, 22, 0.35);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 14px;
+    cursor: pointer;
+  }
+  .pack-visual.choice { border-color: #ec4899; box-shadow: 0 0 30px rgba(236, 72, 153, 0.5); }
+  .pack-visual.blaster { border-color: #ef4444; box-shadow: 0 0 28px rgba(239, 68, 68, 0.45); }
+  .pack-crimp {
+    width: 100%;
+    height: 14px;
+    background: repeating-linear-gradient(90deg, rgba(255,255,255,0.2) 0 3px, transparent 3px 6px);
+    border-radius: 3px;
+  }
+
+  .table-cards-grid { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; width: 100%; }
+  .desk-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    background: rgba(11, 15, 23, 0.72);
+    padding: 10px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .desk-actions { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; max-width: 196px; }
+  .mini-btn {
+    padding: 5px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 7px;
+    border: 1px solid rgba(255,255,255,0.14);
+    background: #1b2232;
+    color: #fff;
+    cursor: pointer;
+  }
+  .mini-btn.sell { background: rgba(16, 185, 129, 0.25); border-color: #10b981; color: #6ee7b7; }
+  .mini-btn.auc { background: rgba(245, 158, 11, 0.28); border-color: #f59e0b; color: #fcd34d; }
+  .mini-btn.prot { background: rgba(59, 130, 246, 0.25); border-color: #3b82f6; color: #93c5fd; }
+
+  .binder-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; }
+  .team-pill {
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: #141a26;
+    border: 1px solid rgba(255,255,255,0.12);
+    color: #d1d5db;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .team-pill.active { border-color: var(--lime); color: #fff; background: #1d2638; }
+  .team-pill.done { border-color: var(--gold); color: var(--gold); }
+
+  .binder-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; justify-items: center; }
+  .empty-slot {
+    width: 132px;
+    height: 186px;
+    border-radius: 12px;
+    border: 1.5px dashed rgba(255,255,255,0.2);
+    background: rgba(11, 15, 23, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8px;
+    color: var(--text-muted);
+    font-size: 11px;
+    cursor: pointer;
+  }
+
+  .bounty-banner {
+    background: rgba(251, 191, 36, 0.14);
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 11.5px;
+    margin-bottom: 10px;
+  }
+  .auction-slots { display: flex; flex-direction: column; gap: 10px; }
+  .auc-card-box {
+    background: rgba(11, 15, 23, 0.72);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .extended-badge { background: #dc2626; color: #fff; font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 6px; }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 7, 11, 0.86);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 12px;
+  }
+  .modal-backdrop.open { display: flex; }
+
+  .modal-window {
+    width: 100%;
+    max-width: 450px;
+    max-height: 86vh;
+    background: #131926;
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+  }
+
+  .shop-grid, .supplies-row { display: flex; flex-direction: column; gap: 8px; }
+  .shop-item {
+    background: #1a2132;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .goldin-widget {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(410px, 92vw);
+    background: #151b28;
+    border: 2px solid var(--gold);
+    border-radius: 18px;
+    padding: 18px 16px;
+    box-shadow: 0 25px 70px rgba(0,0,0,0.95), 0 0 35px rgba(251, 191, 36, 0.35);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    z-index: 150;
+  }
+  .goldin-widget.visible { display: flex; }
+  .goldin-avatar {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    background: #241e14;
+    overflow: hidden;
+  }
+
+  .toast-stack {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(430px, 92vw);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 180;
+    pointer-events: none;
+  }
+  .toast {
+    background: #1a2234;
+    border-left: 4px solid var(--lime);
+    color: #fff;
+    padding: 9px 12px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+  }
+  .toast.gold { border-left-color: var(--gold); color: #fde68a; }
+  .toast.red { border-left-color: #ef4444; color: #fecaca; }
+    /* --- СТОПКА КАРТ ДРУГ НА ДРУГЕ (CARD STACK) --- */
+  .stack-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+  }
+  .stack-pile {
+    position: relative;
+    width: 204px;
+    height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .stack-shadow-1 {
+    position: absolute;
+    width: 192px;
+    height: 270px;
+    border-radius: 12px;
+    background: #1e2638;
+    border: 1.5px solid rgba(255,255,255,0.16);
+    transform: translate(6px, 6px) rotate(2.5deg);
+    z-index: 1;
+  }
+  .stack-shadow-2 {
+    position: absolute;
+    width: 192px;
+    height: 270px;
+    border-radius: 12px;
+    background: #182030;
+    border: 1.5px solid rgba(255,255,255,0.1);
+    transform: translate(-5px, 4px) rotate(-2deg);
+    z-index: 0;
+  }
+  .stack-top {
+    position: relative;
+    z-index: 3;
+    animation: cardPopIn 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+  }
+  @keyframes cardPopIn {
+    from { opacity: 0; transform: scale(0.88) translateY(14px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  /* --- ПОЛНОЭКРАННЫЙ ВОЛКАУТ (WALKOUT СВЕЧЕНИЕ И ЛУЧИ) --- */
+  .walkout-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 8, 15, 0.94);
+    z-index: 170;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    overflow: hidden;
+  }
+  .walkout-overlay.active { display: flex; }
+
+  .walkout-rays {
+    position: absolute;
+    width: 650px;
+    height: 650px;
+    background: repeating-conic-gradient(
+      from 0deg,
+      var(--wo-color, #fbbf24) 0deg 12deg,
+      transparent 12deg 30deg
+    );
+    opacity: 0.24;
+    border-radius: 50%;
+    animation: spinRays 7s linear infinite;
+    pointer-events: none;
+  }
+  @keyframes spinRays {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .walkout-glow-ring {
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--wo-color, #fbbf24) 0%, transparent 70%);
+    opacity: 0.45;
+    animation: pulseGlow 1.1s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+  @keyframes pulseGlow {
+    from { transform: scale(0.9); opacity: 0.35; }
+    to { transform: scale(1.2); opacity: 0.65; }
+  }
+
+  .walkout-content {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    animation: woReveal 0.4s ease;
+  }
+  @keyframes woReveal {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* --- РАЗДЕЛЫ АЛЬБОМА (БАЗА / ПОДСЕРИИ / ТИРАЖНЫЕ / АВТО / КЕЙС-ХИТЫ) --- */
+  .binder-sections-bar {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .sec-pill {
+    padding: 5px 9px;
+    border-radius: 7px;
+    background: #0d121c;
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .sec-pill.active {
+    background: var(--green-grad);
+    color: #091506;
+    border-color: transparent;
+  }
+    .col-switch-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .col-btn {
+    padding: 7px 8px;
+    border-radius: 9px;
+    border: 1.5px solid rgba(255,255,255,0.14);
+    background: #141a26;
+    color: #cbd5e1;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+  }
+  .col-btn.active.panini {
+    border-color: var(--cyan);
+    background: rgba(0, 242, 254, 0.14);
+    color: #fff;
+  }
+  .col-btn.active.topps {
+    border-color: #f43f5e;
+    background: rgba(244, 63, 94, 0.18);
+    color: #fff;
+  }
+  /* Спец-свечение для параллелей Topps Flagship 26/27 */
+  .par-topps_foil .card-face { border-color: #e2e8f0; box-shadow: 0 0 18px rgba(226, 232, 240, 0.5); }
+  .par-topps_aqua_199 .card-face { border-color: #06b6d4; box-shadow: 0 0 20px rgba(6, 182, 212, 0.65); }
+  .par-topps_gold_50 .card-face { border-color: #eab308; box-shadow: 0 0 24px rgba(234, 179, 8, 0.75); }
+  .par-topps_orange_25 .card-face { border-color: #f97316; box-shadow: 0 0 26px rgba(249, 115, 22, 0.8); }
+  .par-topps_red_5 .card-face { border-color: #ef4444; box-shadow: 0 0 32px rgba(239, 68, 68, 0.95); }
+  .par-topps_super_1 .card-face, .par-topps_auto_1 .card-face {
+    border-color: #fde047;
+    box-shadow: 0 0 38px rgba(253, 224, 71, 1), 0 0 16px #f43f5e;
+  }
+  .par-topps_lumber .card-face { border-color: #d97706; box-shadow: 0 0 28px rgba(217, 119, 6, 0.85); }
+  .pack-visual.topps_pack { border-color: #f43f5e; box-shadow: 0 0 30px rgba(244, 63, 94, 0.5); }
+  .pack-visual.topps_jumbo { border-color: #fbbf24; box-shadow: 0 0 34px rgba(251, 191, 36, 0.65); }
+</style>   
+</head>
+ <body data-theme="studio">
+<!-- ЭКРАН НАЧАЛА КАРЬЕРЫ (ТОЛЬКО ВЫБОР ИМЕНИ) -->
+<div class="start-screen" id="start-screen">
+  <div class="start-card">
+    <div style="text-align:center;">
+      <h1 style="font-size:24px; font-weight:900; letter-spacing:0.6px; color:#fff;">СТУДИЯ КОЛЛЕКЦИОНЕРА</h1>
+      <p style="font-size:13px; color:var(--text-muted); margin-top:4px;">Создай свой профиль и начни карьеру</p>
+    </div>
+
+    <div>
+      <label style="display:block; font-size:12px; font-weight:700; color:#cbd5e1; margin-bottom:6px;">Имя коллекционера</label>
+      <input type="text" id="start-name-input" class="start-input" value="Алекс Громов" maxlength="24" placeholder="Введите ваше имя...">
+    </div>
+
+    <button class="start-btn" onclick="completeStartScreen()">🎴 НАЧАТЬ КАРЬЕРУ</button>
+  </div>
+</div>
+
+<div id="app">
+  <!-- ВЕРХНИЙ HUD -->
+  <header class="top-hud">
+    <div class="hud-row">
+      <div style="display:flex; align-items:center; gap:7px;">
+        <div class="brand-logo">CARD STUDIO</div>
+        <div>
+          <div style="font-size:13px; font-weight:800;" id="hud-player-name">Коллекционер</div>
+          <div style="font-size:10.5px; color:var(--text-muted);" id="hud-rank-label">Новичок • 0/100</div>
+        </div>
+      </div>
+      <div class="coins-box">🪙 <span id="hud-coins">2 500</span></div>
+    </div>
+
+    <div class="hud-row">
+      <button class="icon-btn shop-trigger" onclick="openModal('modal-shop')">🛒 Магазин</button>
+      <button class="icon-btn" onclick="openModal('modal-profile')">👤 Профиль</button>
+      <button class="icon-btn" id="btn-sound" onclick="toggleSound()">🔊</button>
+      <button class="icon-btn" onclick="startTutorial(true)">🎓 Кен</button>
+    </div>
+
+    <div class="supplies-pill">
+      <span>🛡️ Сливы: <b id="hud-sleeves">15</b></span>
+      <span>🧊 Топл: <b id="hud-toploaders">5</b></span>
+      <span>🧲 1-Touch: <b id="hud-onetouch">2</b></span>
+    </div>
+
+    <nav class="nav-tabs">
+      <button class="nav-btn active" data-tab="table" onclick="switchTab('table')">
+        🎴 Стол <span class="nav-badge" id="badge-table" style="display:none">0</span>
+      </button>
+      <button class="nav-btn" data-tab="binder" onclick="switchTab('binder')">
+        📖 Альбом <span class="nav-badge" id="badge-binder">0/100</span>
+      </button>
+      <button class="nav-btn" data-tab="showcase" onclick="switchTab('showcase')">
+        🏆 Витрина <span class="nav-badge" id="badge-showcase">0</span>
+      </button>
+      <button class="nav-btn" data-tab="auction" onclick="switchTab('auction')">
+        🔨 Аукцион <span class="nav-badge" id="badge-auction" style="display:none">0</span>
+      </button>
+    </nav>
+  </header> 
+  <!-- ЦЕНТРАЛЬНЫЙ СТОЛ (КОВРИК) -->
+  <main class="studio-mat" id="studio-mat" data-mat="carbon">
+    <div class="mat-watermark" id="mat-watermark">PRIZM BREAK STUDIO • CARBON MAT</div>
+
+    <!-- ВКЛАДКА 1: СТОЛ ВСКРЫТИЯ И СОРТИРОВКИ -->
+    <section class="view-section active" id="view-table">
+      <div class="table-header">
+        <div>
+          <strong id="table-status-title" style="font-size:14px;">Стол брейкера готов</strong>
+          <div id="table-status-sub" style="font-size:11.5px; color:var(--text-muted);">Купите пак в магазине или вскройте имеющийся на столе</div>
+        </div>
+        <div id="box-queue-indicator" style="display:none; align-items:center; gap:8px;">
+          <span style="font-size:12px; color:var(--gold); font-weight:700;" id="box-queue-text">Осталось паков в боксе: 10</span>
+          <button class="btn btn-gold" style="padding:5px 10px; font-size:11.5px;" onclick="quickBreakBox()">⚡ Быстрый брейк всего бокса (оставить хиты)</button>
+        </div>
+      </div>
+
+      <div class="table-area" id="table-area">
+        <!-- Динамический рендер пака или выложенных карт -->
+      </div>
+    </section>
+
+       <!-- ВКЛАДКА 2: АЛЬБОМ (БАЗА 100 + ПОДСЕРИИ + ТИРАЖНЫЕ + АВТО + КЕЙС-ХИТЫ) -->
+    <section class="view-section" id="view-binder">
+      <div class="col-switch-bar" id="binder-col-switch"></div>
+      <div class="binder-sections-bar" id="binder-sections-bar"></div>
+      <div class="binder-bar" id="binder-teams-bar"></div>
+      <div id="binder-section-header" style="font-size:11.5px; color:var(--text-muted); margin-bottom:8px;"></div>
+      <div class="binder-grid" id="binder-grid"></div>
+    </section> 
+
+    <!-- ВКЛАДКА 3: ВИТРИНА ЗАЩИЩЁННЫХ ХИТОВ -->
+    <section class="view-section" id="view-showcase">
+      <div class="table-header">
+        <div>
+          <strong style="font-size:14px;">🏆 Личная витрина коллекционера</strong>
+          <div style="font-size:11.5px; color:var(--text-muted);">Здесь хранятся ваши защищённые параллели, автографы, 1/1 и кейс-хиты</div>
+        </div>
+        <div style="font-size:12px; color:var(--gold); font-weight:700;" id="showcase-value-total">Оценка витрины: 0 🪙</div>
+      </div>
+      <div class="table-cards-grid" id="showcase-grid"></div>
+    </section>
+
+    <!-- ВКЛАДКА 4: АУКЦИОН GOLDIN -->
+    <section class="view-section" id="view-auction">
+      <div class="auction-layout">
+        <div class="bounty-banner">
+          <div>
+            <span style="color:var(--gold); font-weight:800;">🔥 VIP-ЗАЯВКА GOLDIN (BOUNTY):</span>
+            <span id="bounty-desc" style="margin-left:6px; font-weight:600;">Загрузка заказа...</span>
+          </div>
+          <span style="color:#a7f3d0; font-weight:700;">Бонус к ставке: +30%</span>
+        </div>
+
+        <div class="auction-slots" id="auction-slots">
+          <!-- 3 слота под аукционные лоты -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- НИЖНЯЯ ПАНЕЛЬ ДЕЙСТВИЙ -->
+  <footer class="bottom-bar" id="bottom-bar">
+    <div id="bottom-left-info" style="font-size:12px; color:var(--text-muted);">
+      Правило рынка: тираж <b>&gt; /50</b> — быстрая продажа • тираж <b>&lt; /50, Авто, Кейс-хиты, 1/1</b> — только Аукцион Goldin
+    </div>
+    <div id="bottom-actions" style="display:flex; gap:8px;">
+      <button class="btn btn-emerald" id="btn-auto-binder" onclick="autoSortBaseToBinder()" disabled>📖 Разложить базу в Альбом + продать дубли</button>
+      <button class="btn btn-primary" id="btn-next-pack" onclick="openNextQueuedPack()" style="display:none;">📦 Открыть следующий пак из бокса</button>
+    </div>
+  </footer>
+</div>
+
+<!-- ВИДЖЕТ КЕНА ГОЛДИНА (ПО ЦЕНТРУ ЭКРАНА) -->
+<aside class="goldin-widget" id="goldin-widget">
+  <button onclick="closeTutorial()" style="position:absolute; top:10px; right:12px; background:none; border:none; color:#9ca3af; cursor:pointer; font-size:16px;">✕</button>
+  <div class="goldin-avatar" id="goldin-avatar-slot"></div>
+  <div style="width:100%;">
+    <div style="font-size:11.5px; font-weight:900; color:var(--gold); letter-spacing:0.5px; margin-bottom:6px;">KEN GOLDIN • GOLDIN AUCTIONS</div>
+    <p id="goldin-text" style="font-size:12.5px; line-height:1.45; color:#f3f4f6; margin-bottom:12px;"></p>
+    <div style="display:flex; justify-content:center; gap:8px;" id="goldin-controls"></div>
+  </div>
+</aside>
+<!-- МОДАЛЬНОЕ ОКНО: МАГАЗИН -->
+<div class="modal-backdrop" id="modal-shop">
+  <div class="modal-window">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <h2 style="font-size:17px;">🛒 Prizm Hobby Shop — FIFA World Cup 2026™</h2>
+        <p style="font-size:12px; color:var(--text-muted);">Официальные форматы коробок Panini с повышенным шансом на автографы (~1:10 паков)</p>
+      </div>
+      <button class="btn" onclick="closeModal('modal-shop')">✕ Закрыть</button>
+    </div>
+    <div class="col-switch-bar" id="shop-col-switch"></div>
+    <div class="shop-grid" id="shop-boxes-grid"></div>
+
+    <div style="border-top:1px solid rgba(255,255,255,0.1); padding-top:10px;">
+      <h3 style="font-size:13.5px; margin-bottom:8px; color:#d1d5db;">🛡️ Расходники коллекционера (Защита карт)</h3>
+      <div class="supplies-row" id="shop-supplies-grid"></div>
+    </div>
+
+        <div id="emergency-grant-box" style="display:flex; background:rgba(251,191,36,0.12); border:1px solid var(--gold); border-radius:10px; padding:10px 14px; justify-content:space-between; align-items:center; gap:10px;">
+      <span id="grant-status-text" style="font-size:12.5px;">💼 Ежедневный спонсорский грант от Ken Goldin</span>
+      <button id="grant-claim-btn" class="btn btn-gold" onclick="claimEmergencyGrant()">Получить +1 500 🪙</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО: ПРОФИЛЬ, АЧИВКИ И КОВРИКИ -->
+<div class="modal-backdrop" id="modal-profile">
+  <div class="modal-window">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <h2 style="font-size:17px;" id="prof-title">👤 Профиль коллекционера</h2>
+        <p style="font-size:12px; color:var(--text-muted);" id="prof-subtitle">Статистика брейков, открытые коврики, фоны и трофеи</p>
+      </div>
+      <button class="btn" onclick="closeModal('modal-profile')">✕ Закрыть</button>
+    </div>
+
+       <div id="profile-stats-grid" style="display:grid; grid-template-columns:repeat(2, 1fr); gap:8px;"></div>
+
+    <div>
+      <h3 style="font-size:13.5px; margin-bottom:6px; color:var(--cyan);">🎨 Настольные коврики (Breaker Mats) — открываются за сборные и прогресс</h3>
+      <div id="profile-mats-grid" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+    </div>
+
+    <div>
+      <h3 style="font-size:13.5px; margin-bottom:6px; color:var(--gold);">🏛️ Фоны студии</h3>
+      <div id="profile-themes-grid" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+    </div>
+
+    <div>
+      <h3 style="font-size:13.5px; margin-bottom:6px;">🏅 Достижения и значки сборных</h3>
+      <div id="profile-achievements-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:8px;"></div>
+    </div>
+
+    <div style="border-top:1px solid rgba(255,255,255,0.1); padding-top:10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <span style="font-size:11.5px; color:var(--text-muted);">Резервная копия прогресса (Сейф коллекционера):</span>
+      <div style="display:flex; gap:8px;">
+        <button class="btn" onclick="exportSaveCode()">📋 Скопировать код сейфа</button>
+        <button class="btn" onclick="importSaveCode()">📥 Загрузить код</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО: ШКАЛА РАДУГИ ИГРОКА (RAINBOW TRACKER) -->
+<div class="modal-backdrop" id="modal-rainbow">
+  <div class="modal-window" style="width:min(680px, 94vw);">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h2 style="font-size:16px;" id="rainbow-title">🌈 Шкала Радуги игрока</h2>
+      <button class="btn" onclick="closeModal('modal-rainbow')">✕ Закрыть</button>
+    </div>
+    <div id="rainbow-body" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(145px, 1fr)); gap:8px;"></div>
+  </div>
+</div>
+<!-- МОДАЛЬНОЕ ОКНО: ВЫБОР ПРИ ЗАМЕНЕ КАРТЫ В АЛЬБОМЕ -->
+<div class="modal-backdrop" id="modal-replace">
+  <div class="modal-window" style="max-width:440px;">
+    <div style="text-align:center;">
+      <h2 style="font-size:16px; color:var(--gold);">🔄 Слот в Альбоме уже занят!</h2>
+      <p style="font-size:12px; color:var(--text-muted); margin-top:3px;">Выберите, какую карту оставить в Альбоме, а какую продать / выставить на аукцион</p>
+    </div>
+    <div id="replace-compare-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:10px; justify-items:center;"></div>
+    <div id="replace-actions-box" style="display:flex; flex-direction:column; gap:7px;"></div>
+  </div>
+</div>
+<!-- ОВЕРЛЕЙ ВОЛКАУТА (WALKOUT СВЕЧЕНИЕ И ЛУЧИ) -->
+<div class="walkout-overlay" id="walkout-overlay">
+  <div class="walkout-rays"></div>
+  <div class="walkout-glow-ring"></div>
+  <div class="walkout-content" id="walkout-content"></div>
+</div>
+<div class="toast-stack" id="toast-stack"></div>
+<script>
+/* ==========================================================================
+   1. БАЗА ДАННЫХ: 10 ГРУПП СБОРНЫХ И 100 ЗВЁЗД / ЛЕГЕНД ЧМ-2026
+   ========================================================================== */
+const TEAMS = [
+  { id: 'ARG', name: 'Аргентина', flag: '🇦🇷', c1: '#74acdf', c2: '#ffffff', bonus: 3000, matName: 'Мат Чемпионов Аргентины ★★★' },
+  { id: 'FRA', name: 'Франция', flag: '🇫🇷', c1: '#1d4ed8', c2: '#ef4444', bonus: 3000, matName: 'Синий бархат Франции' },
+  { id: 'ESP', name: 'Испания', flag: '🇪🇸', c1: '#dc2626', c2: '#f59e0b', bonus: 2800, matName: 'Красная Фурия Испании' },
+  { id: 'BRA', name: 'Бразилия', flag: '🇧🇷', c1: '#eab308', c2: '#16a34a', bonus: 3000, matName: 'Селесао Бразилии ★★★★★' },
+  { id: 'ENG', name: 'Англия', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', c1: '#f8fafc', c2: '#1e3a8a', bonus: 2600, matName: 'Три Льва Англии' },
+  { id: 'POR', name: 'Португалия', flag: '🇵🇹', c1: '#991b1b', c2: '#15803d', bonus: 2600, matName: 'Бордовый мат Португалии' },
+  { id: 'GER', name: 'Германия', flag: '🇩🇪', c1: '#f3f4f6', c2: '#111827', bonus: 2500, matName: 'Бундестим Чёрно-Золотой' },
+  { id: 'NED', name: 'Нидерланды', flag: '🇳🇱', c1: '#ea580c', c2: '#1e3a8a', bonus: 2400, matName: 'Оранжевый мат Нидерландов' },
+  { id: 'WLD', name: 'Звёзды Мира', flag: '🌍', c1: '#6366f1', c2: '#06b6d4', bonus: 2500, matName: 'Космический мат World All-Stars' },
+  { id: 'LEG', name: 'Легенды ЧМ', flag: '👑', c1: '#d97706', c2: '#111827', bonus: 4000, matName: 'Золотой зал Легенд ФИФА' }
+];
+
+// Формат: [id, teamId, name, jerseyNum, pos, isStar, isRC]
+const RAW_PLAYERS = [
+  // АРГЕНТИНА (#1 - #10)
+  [1, 'ARG', 'Lionel Messi', 10, 'FW', true, false],
+  [2, 'ARG', 'Emiliano Martinez', 23, 'GK', true, false],
+  [3, 'ARG', 'Julian Alvarez', 9, 'FW', true, false],
+  [4, 'ARG', 'Lautaro Martinez', 22, 'FW', false, false],
+  [5, 'ARG', 'Enzo Fernandez', 8, 'MF', false, false],
+  [6, 'ARG', 'Alexis Mac Allister', 20, 'MF', false, false],
+  [7, 'ARG', 'Rodrigo De Paul', 7, 'MF', false, false],
+  [8, 'ARG', 'Cristian Romero', 13, 'DF', false, false],
+  [9, 'ARG', 'Alejandro Garnacho', 17, 'FW', true, true],
+  [10, 'ARG', 'Nico Paz', 18, 'MF', false, true],
+
+  // ФРАНЦИЯ (#11 - #20)
+  [11, 'FRA', 'Kylian Mbappe', 10, 'FW', true, false],
+  [12, 'FRA', 'Antoine Griezmann', 7, 'FW', true, false],
+  [13, 'FRA', 'William Saliba', 17, 'DF', false, false],
+  [14, 'FRA', 'Aurelien Tchouameni', 8, 'MF', false, false],
+  [15, 'FRA', 'Eduardo Camavinga', 6, 'MF', false, false],
+  [16, 'FRA', 'Ousmane Dembele', 11, 'FW', false, false],
+  [17, 'FRA', 'Mike Maignan', 16, 'GK', false, false],
+  [18, 'FRA', 'Theo Hernandez', 22, 'DF', false, false],
+  [19, 'FRA', 'Bradley Barcola', 20, 'FW', true, true],
+  [20, 'FRA', 'Warren Zaire-Emery', 18, 'MF', false, true],
+
+  // ИСПАНИЯ (#21 - #30)
+  [21, 'ESP', 'Lamine Yamal', 19, 'FW', true, true],
+  [22, 'ESP', 'Rodri', 16, 'MF', true, false],
+  [23, 'ESP', 'Nico Williams', 17, 'FW', true, false],
+  [24, 'ESP', 'Pedri', 20, 'MF', true, false],
+  [25, 'ESP', 'Gavi', 9, 'MF', false, false],
+  [26, 'ESP', 'Dani Olmo', 10, 'MF', false, false],
+  [27, 'ESP', 'Dani Carvajal', 2, 'DF', false, false],
+  [28, 'ESP', 'Unai Simon', 23, 'GK', false, false],
+  [29, 'ESP', 'Pau Cubarsi', 4, 'DF', false, true],
+  [30, 'ESP', 'Fermin Lopez', 15, 'MF', false, true],
+
+  // БРАЗИЛИЯ (#31 - #40)
+  [31, 'BRA', 'Vinicius Junior', 7, 'FW', true, false],
+  [32, 'BRA', 'Rodrygo', 10, 'FW', true, false],
+  [33, 'BRA', 'Neymar Jr', 11, 'FW', true, false],
+  [34, 'BRA', 'Endrick', 9, 'FW', true, true],
+  [35, 'BRA', 'Estevao Willian', 20, 'FW', true, true],
+  [36, 'BRA', 'Raphinha', 19, 'FW', false, false],
+  [37, 'BRA', 'Bruno Guimaraes', 5, 'MF', false, false],
+  [38, 'BRA', 'Alisson Becker', 1, 'GK', false, false],
+  [39, 'BRA', 'Marquinhos', 4, 'DF', false, false],
+  [40, 'BRA', 'Savinho', 21, 'FW', false, true],
+
+  // АНГЛИЯ (#41 - #50)
+  [41, 'ENG', 'Jude Bellingham', 10, 'MF', true, false],
+  [42, 'ENG', 'Harry Kane', 9, 'FW', true, false],
+  [43, 'ENG', 'Bukayo Saka', 7, 'FW', true, false],
+  [44, 'ENG', 'Cole Palmer', 24, 'MF', true, false],
+  [45, 'ENG', 'Phil Foden', 11, 'MF', true, false],
+  [46, 'ENG', 'Declan Rice', 4, 'MF', false, false],
+  [47, 'ENG', 'Trent Alexander-Arnold', 8, 'DF', false, false],
+  [48, 'ENG', 'Kobbie Mainoo', 26, 'MF', false, true],
+  [49, 'ENG', 'Anthony Gordon', 18, 'FW', false, false],
+  [50, 'ENG', 'Jordan Pickford', 1, 'GK', false, false],
+
+  // ПОРТУГАЛИЯ (#51 - #60)
+  [51, 'POR', 'Cristiano Ronaldo', 7, 'FW', true, false],
+  [52, 'POR', 'Bruno Fernandes', 8, 'MF', true, false],
+  [53, 'POR', 'Rafael Leao', 17, 'FW', true, false],
+  [54, 'POR', 'Bernardo Silva', 10, 'MF', false, false],
+  [55, 'POR', 'Ruben Dias', 4, 'DF', false, false],
+  [56, 'POR', 'Vitinha', 23, 'MF', false, false],
+  [57, 'POR', 'Joao Neves', 15, 'MF', false, true],
+  [58, 'POR', 'Nuno Mendes', 19, 'DF', false, false],
+  [59, 'POR', 'Diogo Costa', 22, 'GK', false, false],
+  [60, 'POR', 'Francisco Conceicao', 26, 'FW', false, true],
+
+  // ГЕРМАНИЯ (#61 - #70)
+  [61, 'GER', 'Jamal Musiala', 10, 'MF', true, false],
+  [62, 'GER', 'Florian Wirtz', 17, 'MF', true, false],
+  [63, 'GER', 'Kai Havertz', 7, 'FW', false, false],
+  [64, 'GER', 'Joshua Kimmich', 6, 'DF', false, false],
+  [65, 'GER', 'Antonio Rudiger', 2, 'DF', false, false],
+  [66, 'GER', 'Marc-Andre ter Stegen', 1, 'GK', false, false],
+  [67, 'GER', 'Leroy Sane', 19, 'FW', false, false],
+  [68, 'GER', 'Niclas Fullkrug', 9, 'FW', false, false],
+  [69, 'GER', 'Aleksandar Pavlovic', 25, 'MF', false, true],
+  [70, 'GER', 'Maximilian Beier', 14, 'FW', false, true],
+
+  // НИДЕРЛАНДЫ (#71 - #80)
+  [71, 'NED', 'Virgil van Dijk', 4, 'DF', true, false],
+  [72, 'NED', 'Xavi Simons', 7, 'MF', true, false],
+  [73, 'NED', 'Cody Gakpo', 11, 'FW', false, false],
+  [74, 'NED', 'Frenkie de Jong', 21, 'MF', false, false],
+  [75, 'NED', 'Jeremie Frimpong', 12, 'DF', false, false],
+  [76, 'NED', 'Tijjani Reijnders', 14, 'MF', false, false],
+  [77, 'NED', 'Nathan Ake', 5, 'DF', false, false],
+  [78, 'NED', 'Donyell Malen', 18, 'FW', false, false],
+  [79, 'NED', 'Joshua Zirkzee', 9, 'FW', false, true],
+  [80, 'NED', 'Jorrel Hato', 3, 'DF', false, true],
+
+  // ЗВЁЗДЫ МИРА (#81 - #90)
+  [81, 'WLD', 'Erling Haaland', 9, 'FW', true, false],
+  [82, 'WLD', 'Martin Odegaard', 10, 'MF', true, false],
+  [83, 'WLD', 'Kevin De Bruyne', 7, 'MF', true, false],
+  [84, 'WLD', 'Federico Valverde', 15, 'MF', true, false],
+  [85, 'WLD', 'Luka Modric', 10, 'MF', true, false],
+  [86, 'WLD', 'Mohamed Salah', 11, 'FW', true, false],
+  [87, 'WLD', 'Son Heung-Min', 7, 'FW', true, false],
+  [88, 'WLD', 'Christian Pulisic', 10, 'FW', false, false],
+  [89, 'WLD', 'Achraf Hakimi', 2, 'DF', false, false],
+  [90, 'WLD', 'Takefusa Kubo', 20, 'MF', false, false],
+
+  // ЛЕГЕНДЫ ЧМ (#91 - #100)
+  [91, 'LEG', 'Pele', 10, 'FW', true, false],
+  [92, 'LEG', 'Diego Maradona', 10, 'FW', true, false],
+  [93, 'LEG', 'Zinedine Zidane', 10, 'MF', true, false],
+  [94, 'LEG', 'Ronaldo Nazario', 9, 'FW', true, false],
+  [95, 'LEG', 'Ronaldinho', 10, 'FW', true, false],
+  [96, 'LEG', 'David Beckham', 7, 'MF', true, false],
+  [97, 'LEG', 'Thierry Henry', 12, 'FW', true, false],
+  [98, 'LEG', 'Paolo Maldini', 3, 'DF', true, false],
+  [99, 'LEG', 'Johan Cruyff', 14, 'FW', true, false],
+  [100, 'LEG', 'Franz Beckenbauer', 5, 'DF', true, false]
+];
+
+const PLAYERS = RAW_PLAYERS.map(r => {
+  const team = TEAMS.find(t => t.id === r[1]);
+  return {
+    id: r[0],
+    teamId: r[1],
+    teamName: team.name,
+    flag: team.flag,
+    c1: team.c1,
+    c2: team.c2,
+    name: r[2],
+    jersey: r[3],
+    pos: r[4],
+    isStar: r[5],
+    isRC: r[6]
+  };
+});
+/* === КОЛЛЕКЦИЯ 2: TOPPS FLAGSHIP PREMIER LEAGUE 2026/27 (10 КЛУБОВ × 10 КАРТ) === */
+const TOPPS_TEAMS = [
+  { id: 'ARS', name: 'Arsenal',      flag: '🔴', c1: '#ef0107', c2: '#ffffff', bonus: 3500, matName: 'Мат Хайбери Арсенала' },
+  { id: 'MCI', name: 'Man City',     flag: '🩵', c1: '#6cabdd', c2: '#1c2c5b', bonus: 3500, matName: 'Небесно-голубой мат Сити' },
+  { id: 'LIV', name: 'Liverpool',    flag: '🔥', c1: '#c8102e', c2: '#00b2a9', bonus: 3500, matName: 'Мат Энфилда Ливерпуля' },
+  { id: 'CHE', name: 'Chelsea',      flag: '🦁', c1: '#034694', c2: '#ffffff', bonus: 3200, matName: 'Синий мат Стэмфорд Бридж' },
+  { id: 'MUN', name: 'Man United',   flag: '🔱', c1: '#da291c', c2: '#fbe122', bonus: 3200, matName: 'Красные Дьяволы Олд Траффорд' },
+  { id: 'TOT', name: 'Tottenham',    flag: '⚪', c1: '#f8fafc', c2: '#132257', bonus: 3000, matName: 'Белый мат Тоттенхэма' },
+  { id: 'AVL', name: 'Aston Villa',  flag: '🟣', c1: '#670e36', c2: '#95bfe5', bonus: 2800, matName: 'Бордово-голубой мат Виллы' },
+  { id: 'NEW', name: 'Newcastle',    flag: '⬛', c1: '#241f20', c2: '#ffffff', bonus: 2800, matName: 'Чёрно-белый мат Сорок' },
+  { id: 'BHA', name: 'Brighton',     flag: '🕊️', c1: '#0057b8', c2: '#ffcd00', bonus: 2600, matName: 'Морской мат Брайтона' },
+  { id: 'LEE', name: 'Leeds United', flag: '💛', c1: '#ffffff', c2: '#1d428a', bonus: 2600, matName: 'Бело-синий мат Элланд Роуд' }
+];
+// Формат: [id (101-200), teamId, name, jerseyNum, pos, isStar, isRC] (8 действующих 26/27 + 2 легенды клуба)
+const RAW_TOPPS_PLAYERS = [
+  // ARSENAL (#101 - #110)
+  [101, 'ARS', 'Bukayo Saka', 7, 'FW', true, false],
+  [102, 'ARS', 'Martin Odegaard', 8, 'MF', true, false],
+  [103, 'ARS', 'Declan Rice', 41, 'MF', true, false],
+  [104, 'ARS', 'William Saliba', 2, 'DF', true, false],
+  [105, 'ARS', 'Gabriel Magalhaes', 6, 'DF', false, false],
+  [106, 'ARS', 'Kai Havertz', 29, 'FW', false, false],
+  [107, 'ARS', 'David Raya', 22, 'GK', false, false],
+  [108, 'ARS', 'Ethan Nwaneri', 53, 'MF', true, true],
+  [109, 'ARS', 'Thierry Henry (Legend)', 14, 'FW', true, false],
+  [110, 'ARS', 'Dennis Bergkamp (Legend)', 10, 'FW', true, false],
+  // MAN CITY (#111 - #120)
+  [111, 'MCI', 'Erling Haaland', 9, 'FW', true, false],
+  [112, 'MCI', 'Rodri', 16, 'MF', true, false],
+  [113, 'MCI', 'Phil Foden', 47, 'MF', true, false],
+  [114, 'MCI', 'Gianluigi Donnarumma', 25, 'GK', true, false],
+  [115, 'MCI', 'Josko Gvardiol', 24, 'DF', false, false],
+  [116, 'MCI', 'Ruben Dias', 3, 'DF', false, false],
+  [117, 'MCI', 'Savinho', 26, 'FW', false, true],
+  [118, 'MCI', 'Rico Lewis', 82, 'DF', false, true],
+  [119, 'MCI', 'Sergio Aguero (Legend)', 10, 'FW', true, false],
+  [120, 'MCI', 'Vincent Kompany (Legend)', 4, 'DF', true, false],
+  // LIVERPOOL (#121 - #130)
+  [121, 'LIV', 'Mohamed Salah', 11, 'FW', true, false],
+  [122, 'LIV', 'Virgil van Dijk', 4, 'DF', true, false],
+  [123, 'LIV', 'Alexis Mac Allister', 10, 'MF', true, false],
+  [124, 'LIV', 'Dominik Szoboszlai', 8, 'MF', false, false],
+  [125, 'LIV', 'Ryan Gravenberch', 38, 'MF', false, false],
+  [126, 'LIV', 'Cody Gakpo', 18, 'FW', false, false],
+  [127, 'LIV', 'Alisson Becker', 1, 'GK', false, false],
+  [128, 'LIV', 'Rio Ngumoha', 73, 'FW', true, true],
+  [129, 'LIV', 'Steven Gerrard (Legend)', 8, 'MF', true, false],
+  [130, 'LIV', 'Kenny Dalglish (Legend)', 7, 'FW', true, false],
+  // CHELSEA (#131 - #140)
+  [131, 'CHE', 'Cole Palmer', 20, 'MF', true, false],
+  [132, 'CHE', 'Enzo Fernandez', 8, 'MF', true, false],
+  [133, 'CHE', 'Moises Caicedo', 25, 'MF', true, false],
+  [134, 'CHE', 'Estevao Willian', 41, 'FW', true, true],
+  [135, 'CHE', 'Pedro Neto', 7, 'FW', false, false],
+  [136, 'CHE', 'Levi Colwill', 6, 'DF', false, false],
+  [137, 'CHE', 'Reece James', 24, 'DF', false, false],
+  [138, 'CHE', 'Filip Jorgensen', 12, 'GK', false, false],
+  [139, 'CHE', 'Didier Drogba (Legend)', 11, 'FW', true, false],
+  [140, 'CHE', 'Frank Lampard (Legend)', 8, 'MF', true, false],
+  // MAN UNITED (#141 - #150)
+  [141, 'MUN', 'Bruno Fernandes', 8, 'MF', true, false],
+  [142, 'MUN', 'Kobbie Mainoo', 37, 'MF', true, true],
+  [143, 'MUN', 'Alejandro Garnacho', 17, 'FW', true, true],
+  [144, 'MUN', 'Amad Diallo', 16, 'FW', false, false],
+  [145, 'MUN', 'Leny Yoro', 15, 'DF', false, true],
+  [146, 'MUN', 'Lisandro Martinez', 6, 'DF', false, false],
+  [147, 'MUN', 'Matthijs de Ligt', 4, 'DF', false, false],
+  [148, 'MUN', 'Andre Onana', 24, 'GK', false, false],
+  [149, 'MUN', 'Wayne Rooney (Legend)', 10, 'FW', true, false],
+  [150, 'MUN', 'Eric Cantona (Legend)', 7, 'FW', true, false],
+  // TOTTENHAM (#151 - #160)
+  [151, 'TOT', 'Son Heung-Min', 7, 'FW', true, false],
+  [152, 'TOT', 'James Maddison', 10, 'MF', true, false],
+  [153, 'TOT', 'Dejan Kulusevski', 21, 'MF', true, false],
+  [154, 'TOT', 'Cristian Romero', 17, 'DF', false, false],
+  [155, 'TOT', 'Micky van de Ven', 37, 'DF', false, false],
+  [156, 'TOT', 'Dominic Solanke', 19, 'FW', false, false],
+  [157, 'TOT', 'Guglielmo Vicario', 1, 'GK', false, false],
+  [158, 'TOT', 'Archie Gray', 14, 'MF', false, true],
+  [159, 'TOT', 'Gareth Bale (Legend)', 11, 'FW', true, false],
+  [160, 'TOT', 'Glenn Hoddle (Legend)', 10, 'MF', true, false],
+  // ASTON VILLA (#161 - #170)
+  [161, 'AVL', 'Ollie Watkins', 11, 'FW', true, false],
+  [162, 'AVL', 'Emiliano Martinez', 23, 'GK', true, false],
+  [163, 'AVL', 'Morgan Rogers', 27, 'MF', true, true],
+  [164, 'AVL', 'Youri Tielemans', 8, 'MF', false, false],
+  [165, 'AVL', 'Amadou Onana', 24, 'MF', false, false],
+  [166, 'AVL', 'Pau Torres', 14, 'DF', false, false],
+  [167, 'AVL', 'Ezri Konsa', 4, 'DF', false, false],
+  [168, 'AVL', 'John McGinn', 7, 'MF', false, false],
+  [169, 'AVL', 'Paul McGrath (Legend)', 5, 'DF', true, false],
+  [170, 'AVL', 'Dwight Yorke (Legend)', 10, 'FW', true, false],
+  // NEWCASTLE (#171 - #180)
+  [171, 'NEW', 'Alexander Isak', 14, 'FW', true, false],
+  [172, 'NEW', 'Bruno Guimaraes', 39, 'MF', true, false],
+  [173, 'NEW', 'Anthony Gordon', 10, 'FW', true, false],
+  [174, 'NEW', 'Sandro Tonali', 8, 'MF', false, false],
+  [175, 'NEW', 'Joelinton', 7, 'MF', false, false],
+  [176, 'NEW', 'Lewis Hall', 20, 'DF', false, true],
+  [177, 'NEW', 'Tino Livramento', 21, 'DF', false, false],
+  [178, 'NEW', 'Nick Pope', 22, 'GK', false, false],
+  [179, 'NEW', 'Alan Shearer (Legend)', 9, 'FW', true, false],
+  [180, 'NEW', 'David Ginola (Legend)', 14, 'MF', true, false],
+  // BRIGHTON (#181 - #190)
+  [181, 'BHA', 'Kaoru Mitoma', 22, 'FW', true, false],
+  [182, 'BHA', 'Joao Pedro', 9, 'FW', true, false],
+  [183, 'BHA', 'Carlos Baleba', 20, 'MF', true, true],
+  [184, 'BHA', 'Yankuba Minteh', 17, 'FW', false, true],
+  [185, 'BHA', 'Georginio Rutter', 14, 'FW', false, false],
+  [186, 'BHA', 'Jan Paul van Hecke', 29, 'DF', false, false],
+  [187, 'BHA', 'Lewis Dunk', 5, 'DF', false, false],
+  [188, 'BHA', 'Bart Verbruggen', 1, 'GK', false, false],
+  [189, 'BHA', 'Bobby Zamora (Legend)', 25, 'FW', true, false],
+  [190, 'BHA', 'Pascal Gross (Legend)', 13, 'MF', true, false],
+  // LEEDS UNITED (#191 - #200)
+  [191, 'LEE', 'Wilfried Gnonto', 29, 'FW', true, false],
+  [192, 'LEE', 'Ethan Ampadu', 4, 'MF', true, false],
+  [193, 'LEE', 'Daniel James', 7, 'FW', false, false],
+  [194, 'LEE', 'Brenden Aaronson', 11, 'MF', false, false],
+  [195, 'LEE', 'Ao Tanaka', 22, 'MF', false, false],
+  [196, 'LEE', 'Pascal Struijk', 5, 'DF', false, false],
+  [197, 'LEE', 'Mateo Joseph', 19, 'FW', false, true],
+  [198, 'LEE', 'Illan Meslier', 1, 'GK', false, false],
+  [199, 'LEE', 'Mark Viduka (Legend)', 9, 'FW', true, false],
+  [200, 'LEE', 'Lucas Radebe (Legend)', 5, 'DF', true, false]
+];
+const ALL_TEAMS = [...TEAMS, ...TOPPS_TEAMS];
+const ALL_PLAYERS = [
+  ...PLAYERS.map(p => Object.assign({}, p, { collection: 'panini' })),
+  ...RAW_TOPPS_PLAYERS.map(r => {
+    const team = TOPPS_TEAMS.find(t => t.id === r[1]);
+    return {
+      id: r[0],
+      collection: 'topps',
+      teamId: r[1],
+      teamName: team.name,
+      flag: team.flag,
+      c1: team.c1,
+      c2: team.c2,
+      name: r[2],
+      jersey: r[3],
+      pos: r[4],
+      isStar: r[5],
+      isRC: r[6]
+    };
+  })
+];
+function getPlayerById(pid) {
+  return ALL_PLAYERS.find(x => x.id === pid) || ALL_PLAYERS[0];
+}
+function getCollectionOfCard(card) {
+  const pl = getPlayerById(card.playerId);
+  return pl.collection || 'panini';
+}
+/* ==========================================================================
+   2. ПАРАЛЛЕЛИ, ЭКОНОМИКА (ПОРОГ /50), МАГАЗИН И СОХРАНЕНИЕ
+   ========================================================================== */
+const PARALLELS = {
+  base:          { id: 'base',          name: 'Base',              printRun: null, basePrice: 30,   aucMin: 0,     aucMax: 0,     isAuto: false, isCaseHit: false },
+  silver:        { id: 'silver',        name: 'Silver Prizm',      printRun: null, basePrice: 100,  aucMin: 0,     aucMax: 0,     isAuto: false, isCaseHit: false },
+  rwb:           { id: 'rwb',           name: 'Red White Blue',    printRun: null, basePrice: 110,  aucMin: 0,     aucMax: 0,     isAuto: false, isCaseHit: false },
+  insert_std:    { id: 'insert_std',    name: 'Phenomenon Insert', printRun: null, basePrice: 120,  aucMin: 0,     aucMax: 0,     isAuto: false, isCaseHit: false },
+  green_pulsar:  { id: 'green_pulsar',  name: 'Green Pulsar',      printRun: 199,  basePrice: 260,  aucMin: 0,     aucMax: 0,     isAuto: false, isCaseHit: false },
+  blue_199:      { id: 'blue_199',      name: 'Blue Prizm',        printRun: 199,  basePrice: 280,  aucMin: 0,     aucMax: 0,     isAuto: false, isCaseHit: false },
+  tiger:         { id: 'tiger',         name: 'Choice Tiger',      printRun: 99,   basePrice: 360,  aucMin: 0,     aucMax: 0,     isAuto: false, isCaseHit: false },
+  peacock:       { id: 'peacock',       name: 'Choice Peacock',    printRun: 88,   basePrice: 390,  aucMin: 0,     aucMax: 0,     isAuto: false, isCaseHit: false },
+  purple_75:     { id: 'purple_75',     name: 'Purple Prizm',      printRun: 75,   basePrice: 430,  aucMin: 0,     aucMax: 0,     isAuto: false, isCaseHit: false },
+  // Порог /50: всё что ниже (/49 и далее), автографы, кейс-хиты и 1/1 -> ТОЛЬКО АУКЦИОН GOLDIN
+  choice_red_49: { id: 'choice_red_49', name: 'Choice Red',        printRun: 49,   basePrice: 0,    aucMin: 650,   aucMax: 900,   isAuto: false, isCaseHit: false },
+  mojo_25:       { id: 'mojo_25',       name: 'Mojo Prizm',        printRun: 25,   basePrice: 0,    aucMin: 1100,  aucMax: 1500,  isAuto: false, isCaseHit: false },
+  gold_10:       { id: 'gold_10',       name: 'Gold Prizm',        printRun: 10,   basePrice: 0,    aucMin: 2200,  aucMax: 3000,  isAuto: false, isCaseHit: false },
+  green_5:       { id: 'green_5',       name: 'Green Prizm',       printRun: 5,    basePrice: 0,    aucMin: 3500,  aucMax: 4500,  isAuto: false, isCaseHit: false },
+  auto_99:       { id: 'auto_99',       name: 'Prizm Signatures',  printRun: 99,   basePrice: 0,    aucMin: 3000,  aucMax: 3700,  isAuto: true,  isCaseHit: false },
+  auto_25:       { id: 'auto_25',       name: 'Gold Vinyl Auto',   printRun: 25,   basePrice: 0,    aucMin: 3600,  aucMax: 4200,  isAuto: true,  isCaseHit: false },
+  color_blast:   { id: 'color_blast',   name: 'Color Blast',       printRun: null, basePrice: 0,    aucMin: 4600,  aucMax: 5650,  isAuto: false, isCaseHit: true },
+  manga:         { id: 'manga',         name: 'Manga SSP',         printRun: null, basePrice: 0,    aucMin: 4500,  aucMax: 5500,  isAuto: false, isCaseHit: true },
+  stained_glass: { id: 'stained_glass', name: 'Stained Glass',     printRun: null, basePrice: 0,    aucMin: 4300,  aucMax: 5300,  isAuto: false, isCaseHit: true },
+  black_1:       { id: 'black_1',       name: 'Black Finite 1/1',  printRun: 1,    basePrice: 0,    aucMin: 8500,  aucMax: 10650, isAuto: false, isCaseHit: false },
+  nebula_1:      { id: 'nebula_1',      name: 'Choice Nebula 1/1', printRun: 1,    basePrice: 0,    aucMin: 8200,  aucMax: 10400, isAuto: false, isCaseHit: false },
+  auto_1:        { id: 'auto_1',        name: 'Black Auto 1/1',    printRun: 1,    basePrice: 0,    aucMin: 9200,  aucMax: 10650, isAuto: true,  isCaseHit: false }
+};
+// Добавляем параллели для Topps Flagship 26/27 в общий справочник
+Object.assign(PARALLELS, {
+  topps_base:       { id: 'topps_base',       name: 'Flagship Base',      printRun: null, basePrice: 35,   aucMin: 0,     aucMax: 0,     isAuto: false, isCaseHit: false, col: 'topps' },
+  topps_foil:       { id: 'topps_foil',       name: 'Rainbow Foil',       printRun: null, basePrice: 85,   aucMin: 0,     aucMax: 0,     isAuto: false, isCaseHit: false, col: 'topps' },
+  topps_future:     { id: 'topps_future',     name: 'Golden Future',      printRun: null, basePrice: 105,  aucMin: 0,     aucMax: 0,     isAuto: false, isCaseHit: false, col: 'topps' },
+  topps_aqua_199:   { id: 'topps_aqua_199',   name: 'Aqua Foil',          printRun: 199,  basePrice: 230,  aucMin: 0,     aucMax: 0,     isAuto: false, isCaseHit: false, col: 'topps' },
+  topps_gold_50:    { id: 'topps_gold_50',    name: 'Topps Gold',         printRun: 50,   basePrice: 420,  aucMin: 0,     aucMax: 0,     isAuto: false, isCaseHit: false, col: 'topps' },
+  topps_orange_25:  { id: 'topps_orange_25',  name: 'Orange Crackle',     printRun: 25,   basePrice: 0,    aucMin: 1250,  aucMax: 1650,  isAuto: false, isCaseHit: false, col: 'topps' },
+  topps_red_5:      { id: 'topps_red_5',      name: 'Red Foil',           printRun: 5,    basePrice: 0,    aucMin: 3800,  aucMax: 4800,  isAuto: false, isCaseHit: false, col: 'topps' },
+  topps_auto_99:    { id: 'topps_auto_99',    name: 'Flagship Auto',      printRun: 99,   basePrice: 0,    aucMin: 3200,  aucMax: 3900,  isAuto: true,  isCaseHit: false, col: 'topps' },
+  topps_lumber:     { id: 'topps_lumber',     name: 'Heavy Lumber SSP',   printRun: null, basePrice: 0,    aucMin: 4800,  aucMax: 5900,  isAuto: false, isCaseHit: true,  col: 'topps' },
+  topps_super_1:    { id: 'topps_super_1',    name: 'Superfractor 1/1',   printRun: 1,    basePrice: 0,    aucMin: 9200,  aucMax: 11500, isAuto: false, isCaseHit: false, col: 'topps' },
+  topps_auto_1:     { id: 'topps_auto_1',     name: 'Superfractor Auto',  printRun: 1,    basePrice: 0,    aucMin: 9800,  aucMax: 12000, isAuto: true,  isCaseHit: false, col: 'topps' }
+});
+const TOPPS_SHOP_BOXES = [
+  {
+    id: 'topps_pack',
+    name: 'Topps Flagship Pack (26/27)',
+    tag: '12 карт АПЛ в паке',
+    price: 1300,
+    packs: 1,
+    packType: 'topps_hobby',
+    desc: '9 базовых карт клубов АПЛ + 3 карты из хит-зоны (Rainbow Foil, Golden Future, номерные или Flagship Auto).'
+  },
+  {
+    id: 'topps_jumbo',
+    name: 'Topps HTA Jumbo Box (26/27)',
+    tag: '8 паков = 96 карт АПЛ',
+    price: 9800,
+    packs: 8,
+    packType: 'topps_hobby',
+    desc: 'Крупный бокс АПЛ 26/27! Гарантированный Flagship Auto + повышенный шанс на Heavy Lumber SSP и Superfractor 1/1.'
+  }
+];
+function isBaseCard(card) {
+  return card && (card.parallel === 'base' || card.parallel === 'topps_base');
+}
+function isAuctionOnly(card) {
+  const p = PARALLELS[card.parallel];
+  if (!p) return false;
+  if (p.isAuto || p.isCaseHit) return true;
+  if (p.printRun !== null && p.printRun < 50) return true;
+  return false;
+}
+
+function getQuickSellPrice(card) {
+  const p = PARALLELS[card.parallel];
+  const pl = getPlayerById(card.playerId);
+  let price = p.basePrice;
+  if (pl && (pl.isStar || pl.isRC)) price = Math.round(price * 1.25);
+    if (card.protection === 'toploader' || card.protection === 'sleeve_toploader') price = Math.round(price * 1.05);
+  if (card.protection === 'onetouch') price = Math.round(price * 1.10);
+  return price;
+}
+const SHOP_BOXES = [
+  {
+    id: 'hobby_pack',
+    name: 'Hobby Pack (2026)',
+    tag: '10 карт в паке',
+    price: 1000,
+    packs: 1,
+    packType: 'hobby',
+    desc: '7 базовых звёзд + 3 карты из хит-зоны (Silver, номерные, инсерты или Авто ~1:10).'
+  },
+  {
+    id: 'blaster_box',
+    name: 'Blaster Box',
+    tag: '4 пака × 4 карты',
+    price: 2400,
+    packs: 4,
+    packType: 'blaster',
+    desc: 'Розничный бокс с эксклюзивными параллелями Red White Blue и Green Pulsar.'
+  },
+  {
+    id: 'choice_box',
+    name: 'Choice Box',
+    tag: '1 пак × 6 премиум-карт',
+    price: 8500,
+    packs: 1,
+    packType: 'choice',
+    desc: 'Без базы! Только эксклюзивы Choice Tiger, Peacock, Red /49, Nebula 1/1 и высокий шанс Авто.'
+  },
+  {
+    id: 'hobby_box',
+    name: 'Hobby Box (Master)',
+    tag: '10 паков = 100 карт',
+    price: 9000,
+    packs: 10,
+    packType: 'hobby',
+    desc: 'Выгода 10%! Гарантированный Автограф + пачка цветных номерных + повышенный шанс Кейс-хита.'
+  }
+];
+
+const SHOP_SUPPLIES = [
+  { id: 'sleeves', name: 'Пенни-сливы (×50)', price: 100, qty: 50, desc: 'Мягкая прозрачная защита от царапин.' },
+  { id: 'toploaders', name: 'Топлоадеры (×25)', price: 250, qty: 25, desc: 'Жёсткий пластик для призм и номерных.' },
+  { id: 'onetouch', name: 'Магниты One-Touch (×5)', price: 600, qty: 5, desc: 'Музейный кейс с УФ-фильтром (+15% на аукционе).' }
+];
+
+/* ==========================================================================
+   3. СИНТЕЗАТОР ЗВУКА (WEB AUDIO API)
+   ========================================================================== */
+let audioCtx = null;
+function playSfx(type) {
+  if (!state.sound) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    if (type === 'rip') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(180, now);
+      osc.frequency.exponentialRampToValueAtTime(520, now + 0.14);
+      gain.gain.setValueAtTime(0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+      osc.start(now); osc.stop(now + 0.16);
+    } else if (type === 'flip') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(340, now);
+      osc.frequency.exponentialRampToValueAtTime(620, now + 0.08);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+      osc.start(now); osc.stop(now + 0.09);
+    } else if (type === 'snap') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(900, now);
+      osc.frequency.exponentialRampToValueAtTime(1450, now + 0.06);
+      gain.gain.setValueAtTime(0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+      osc.start(now); osc.stop(now + 0.07);
+    } else if (type === 'hit') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.08);
+      osc.frequency.setValueAtTime(783.99, now + 0.16);
+      osc.frequency.setValueAtTime(1046.5, now + 0.24);
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+      osc.start(now); osc.stop(now + 0.45);
+    } else if (type === 'gavel') {
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(140, now);
+      osc.frequency.exponentialRampToValueAtTime(55, now + 0.14);
+      gain.gain.setValueAtTime(0.16, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+      osc.start(now); osc.stop(now + 0.15);
+    }
+  } catch (e) {}
+}
+
+/* ==========================================================================
+   4. СОСТОЯНИЕ ИГРЫ И СОХРАНЕНИЕ
+   ========================================================================== */
+const SAVE_KEY = 'prizm_studio_wc2026_v1';
+
+const defaultState = {
+  playerName: '',
+  coins: 2500,
+  sleeves: 15,
+  toploaders: 5,
+  onetouch: 2,
+  sound: true,
+  theme: 'studio',
+  mat: 'carbon',
+  unlockedMats: ['carbon'],
+  unlockedThemes: ['studio'],
+  completedTeams: {},
+  binder: {},          // { playerId: cardObj }
+  rainbow: {},         // { playerId: ['base', 'silver', ...] }
+  showcase: [],        // массив защищённых карт
+  desk: [],            // карты на столе сортировки
+  currentPack: null,   // { type: 'hobby', cards: [...], isHotPack: false }
+    packStack: [],       // стопка открываемого пака (карты друг на друге по очереди)
+  specialBinder: {},   // реестр лучших выбитых карт для разделов Альбома (подсерии, тиражки, авто, 1/1)
+  packQueue: [],       // очередь паков из открытого бокса
+  auctions: [],        // до 3 активных лотов
+  oneOfOnesHit: [],    // реестр выбитых 1/1
+  bounty: null,        // текущий VIP-заказ
+            lastGrantTime: 0,    // время последнего получения ежедневного гранта (мс)
+  	  toppsLicenseOwned: false, // куплены ли права на коллекцию Topps 26/27
+  	  toppsBinderOwned: false,  // куплен ли альбом для коллекции Topps 26/27
+  stats: {
+    packsOpened: 0,
+    autosHit: 0,
+    oneOfOnes: 0,
+    caseHits: 0,
+    bestSalePrice: 0,
+    bestSaleName: 'Нет продаж'
+  },
+  tutorialDone: false,
+  tutorialStep: 0
+};
+
+let state = JSON.parse(JSON.stringify(defaultState));
+
+function loadGame() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state = Object.assign({}, JSON.parse(JSON.stringify(defaultState)), parsed);
+      state.stats = Object.assign({}, defaultState.stats, parsed.stats || {});
+    }
+  } catch (e) {}
+  if (!state.bounty) generateNewBounty();
+    if (!state.tutorialDone && state.stats.packsOpened === 0 && !state.currentPack && state.desk.length === 0 && (!state.packStack || state.packStack.length === 0)) {
+    state.currentPack = generatePack('hobby', false);
+  }
+}
+
+function saveGame() {
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+/* ==========================================================================
+   5. ГЕНЕРАТОР КАРТ, ПАКОВ, HOT PACK И REDEMPTION
+   ========================================================================== */
+function uid() {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+}
+
+function createCard(playerId, parallelId, forceRedemption = false) {
+  const pl = getPlayerById(playerId);
+  let par = PARALLELS[parallelId] || PARALLELS.base;
+
+  // Защита уникальности 1/1
+  if (par.printRun === 1) {
+    const key = `${pl.id}_${par.id}`;
+    if (state.oneOfOnesHit.includes(key)) {
+      par = PARALLELS.gold_10;
+    } else {
+      state.oneOfOnesHit.push(key);
+    }
+  }
+
+  let serial = null;
+  let isJerseyMatch = false;
+  let isBookend = false;
+
+  if (par.printRun) {
+    serial = Math.floor(Math.random() * par.printRun) + 1;
+    if (par.printRun > 1) {
+      if (serial === pl.jersey) isJerseyMatch = true;
+      if (serial === 1 || serial === par.printRun) isBookend = true;
+    }
+  }
+
+  // Оценка состояния: Gem Mint 10 (~35% шанс) или Mint 9
+  const grade = Math.random() < 0.35 ? 'GEM MINT 10' : 'MINT 9';
+
+  // Редемка (Redemption Card) для автографов суперзвёзд (~30% от автографов)
+  const isRedemption = forceRedemption || (par.isAuto && pl.isStar && Math.random() < 0.30);
+
+  return {
+    uid: uid(),
+    playerId: pl.id,
+    parallel: par.id,
+    serial,
+    printRun: par.printRun,
+    isJerseyMatch,
+    isBookend,
+    grade,
+    isRedemption,
+    protection: 'none', // none | sleeve | toploader | onetouch
+    flipped: false
+  };
+}
+
+function rollHitParallel(packType, guaranteedAuto = false, boostCaseHit = false) {
+  if (guaranteedAuto) {
+    const r = Math.random();
+    if (r < 0.015) return 'auto_1';
+    if (r < 0.16)  return 'auto_25';
+    return 'auto_99';
+  }
+  const r = Math.random();
+  if (packType === 'choice') {
+    if (r < 0.008) return 'nebula_1';
+    if (r < 0.018) return 'auto_1';
+    if (r < 0.09)  return 'auto_25';
+    if (r < 0.20)  return 'auto_99';
+    if (r < 0.24)  return 'green_5';
+    if (r < 0.31)  return 'gold_10';
+    if (r < 0.41)  return 'mojo_25';
+    if (r < 0.57)  return 'choice_red_49';
+    if (r < 0.78)  return 'peacock';
+    return 'tiger';
+  }
+  if (packType === 'blaster') {
+    if (r < 0.006) return 'auto_99';
+    if (r < 0.016) return 'gold_10';
+    if (r < 0.04)  return 'mojo_25';
+    if (r < 0.14)  return 'green_pulsar';
+    if (r < 0.52)  return 'rwb';
+    return 'silver';
+  }
+  // Hobby Pack: ~76% обычные призмы/инсерты, ~16% средние номерные, ~8% топ-хиты и авто
+  const caseThreshold = boostCaseHit ? 0.018 : 0.008;
+  if (r < 0.002) return 'black_1';
+  if (r < 0.0035) return 'auto_1';
+  if (r < caseThreshold) {
+    const ch = ['color_blast', 'manga', 'stained_glass'];
+    return ch[Math.floor(Math.random() * ch.length)];
+  }
+  if (r < caseThreshold + 0.022) return Math.random() < 0.18 ? 'auto_25' : 'auto_99';
+  if (r < 0.042) return 'green_5';
+  if (r < 0.062) return 'gold_10';
+  if (r < 0.095) return 'mojo_25';
+  if (r < 0.145) return 'choice_red_49';
+  if (r < 0.205) return 'purple_75';
+  if (r < 0.285) return 'blue_199';
+  if (r < 0.56)  return 'insert_std';
+  return 'silver';
+}
+function rollToppsHitParallel(guaranteedAuto = false, boostCaseHit = false) {
+  if (guaranteedAuto) {
+    const r = Math.random();
+    if (r < 0.015) return 'topps_auto_1';
+    return 'topps_auto_99';
+  }
+  const r = Math.random();
+  const caseThreshold = boostCaseHit ? 0.018 : 0.008;
+  if (r < 0.002) return 'topps_super_1';
+  if (r < 0.0035) return 'topps_auto_1';
+  if (r < caseThreshold) return 'topps_lumber';
+  if (r < caseThreshold + 0.022) return 'topps_auto_99';
+  if (r < 0.05)  return 'topps_red_5';
+  if (r < 0.095) return 'topps_orange_25';
+  if (r < 0.165) return 'topps_gold_50';
+  if (r < 0.275) return 'topps_aqua_199';
+  if (r < 0.56)  return 'topps_future';
+  return 'topps_foil';
+}
+function generatePack(packType = 'hobby', isBoxPack = false, boxIndex = 0) {
+  const cards = [];
+  const usedIds = new Set();
+  const isTopps = packType.startsWith('topps');
+  const pickPlayer = () => {
+    let pid;
+    do {
+      pid = isTopps
+        ? 101 + Math.floor(Math.random() * 100)
+        : 1 + Math.floor(Math.random() * 100);
+    } while (usedIds.has(pid));
+    usedIds.add(pid);
+    return pid;
+  };
+  if (isTopps) {
+    const isHotPack = Math.random() < 0.015;
+    const baseCount = isHotPack ? 0 : 9;
+    const hitCount = 12 - baseCount;
+    for (let i = 0; i < baseCount; i++) {
+      cards.push(createCard(pickPlayer(), 'topps_base'));
+    }
+    for (let i = 0; i < hitCount; i++) {
+      const forceAuto = (isBoxPack && boxIndex === 7 && i === hitCount - 1);
+      const boostCase = (isBoxPack && i === hitCount - 1);
+      cards.push(createCard(pickPlayer(), rollToppsHitParallel(forceAuto, boostCase)));
+    }
+    return { type: packType, isHotPack, cards };
+  }
+  const isHotPack = (packType === 'hobby' && Math.random() < 0.015);
+  if (packType === 'choice') {
+    for (let i = 0; i < 6; i++) {
+      cards.push(createCard(pickPlayer(), rollHitParallel('choice')));
+    }
+  } else if (packType === 'blaster') {
+    cards.push(createCard(pickPlayer(), 'base'));
+    cards.push(createCard(pickPlayer(), 'base'));
+    cards.push(createCard(pickPlayer(), 'rwb'));
+    cards.push(createCard(pickPlayer(), rollHitParallel('blaster')));
+  } else {
+    // Hobby Pack (10 карт)
+    const baseCount = isHotPack ? 0 : 7;
+    const hitCount = 10 - baseCount;
+    for (let i = 0; i < baseCount; i++) {
+      cards.push(createCard(pickPlayer(), 'base'));
+    }
+    for (let i = 0; i < hitCount; i++) {
+      // В Hobby Box (10 паков) на 10-м паке гарантированный автограф + повышенный шанс кейс-хита
+      const forceAuto = (isBoxPack && boxIndex === 9 && i === hitCount - 1);
+      const boostCase = (isBoxPack && i === hitCount - 1);
+      cards.push(createCard(pickPlayer(), rollHitParallel('hobby', forceAuto, boostCase)));
+    }
+  }
+
+  return {
+    type: packType,
+    isHotPack,
+    cards
+  };
+}
+
+function recordRainbow(card) {
+  if (!state.rainbow[card.playerId]) state.rainbow[card.playerId] = [];
+  if (!state.rainbow[card.playerId].includes(card.parallel)) {
+    state.rainbow[card.playerId].push(card.parallel);
+  }
+}
+/* ==========================================================================
+   6. ВЕКТОРНЫЙ РЕНДЕР КАРТ PANINI PRIZM И ПОРТРЕТ КЕНА ГОЛДИНА
+   ========================================================================== */
+const GOLDIN_PORTRAIT_SVG = `
+<svg viewBox="0 0 80 80" width="100%" height="100%">
+  <defs>
+    <linearGradient id="gBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3b2f18"/>
+      <stop offset="100%" stop-color="#14110b"/>
+    </linearGradient>
+  </defs>
+  <rect width="80" height="80" fill="url(#gBg)"/>
+  <path d="M12 80 C14 58, 26 52, 40 52 C54 52, 66 58, 68 80 Z" fill="#181b22"/>
+  <path d="M31 52 L40 72 L49 52 Z" fill="#f8fafc"/>
+  <path d="M27 53 L35 76 L31 52 Z" fill="#272c38"/>
+  <path d="M53 53 L45 76 L49 52 Z" fill="#272c38"/>
+  <rect x="20" y="61" width="9" height="4" rx="1" fill="#fbbf24"/>
+  <ellipse cx="40" cy="34" rx="13" ry="16" fill="#f1c29b"/>
+  <path d="M27 30 C26 16, 54 16, 53 30 C52 21, 28 21, 27 30 Z" fill="#4b382a"/>
+  <path d="M29 22 Q40 13 51 22" stroke="#6b513e" stroke-width="3" fill="none"/>
+  <circle cx="35" cy="33" r="1.6" fill="#1f2937"/>
+  <circle cx="45" cy="33" r="1.6" fill="#1f2937"/>
+  <path d="M35 41 Q40 45 45 41" stroke="#9a3412" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <rect x="52" y="48" width="16" height="22" rx="2" transform="rotate(12 52 48)" fill="#00f2fe" stroke="#fbbf24" stroke-width="1.5"/>
+</svg>`;
+
+function getParallelBgStyle(parId, c1, c2) {
+  switch (parId) {
+    case 'silver': return `linear-gradient(135deg, #cbd5e1 0%, #f8fafc 45%, #94a3b8 100%)`;
+    case 'rwb': return `linear-gradient(135deg, #dc2626 0%, #f8fafc 50%, #1d4ed8 100%)`;
+    case 'green_pulsar': return `radial-gradient(circle at 50% 40%, #4ade80, #15803d 65%, #052e16 100%)`;
+    case 'blue_199': return `linear-gradient(135deg, #1d4ed8 0%, #60a5fa 50%, #1e3a8a 100%)`;
+    case 'tiger': return `repeating-linear-gradient(115deg, #ea580c 0 8px, #111827 8px 14px, #fb923c 14px 20px)`;
+    case 'peacock': return `radial-gradient(circle at 30% 30%, #2dd4bf, #0284c7 55%, #1e1b4b 100%)`;
+    case 'purple_75': return `linear-gradient(135deg, #6b21a8 0%, #c084fc 50%, #3b0764 100%)`;
+    case 'choice_red_49': return `linear-gradient(135deg, #991b1b 0%, #f87171 50%, #450a0a 100%)`;
+    case 'mojo_25': return `conic-gradient(from 45deg at 50% 45%, #f59e0b, #fde047, #b45309, #fbbf24, #f59e0b)`;
+    case 'gold_10': return `linear-gradient(135deg, #b45309 0%, #fde047 48%, #d97706 100%)`;
+    case 'green_5': return `linear-gradient(135deg, #047857 0%, #34d399 50%, #064e3b 100%)`;
+    case 'black_1':
+    case 'auto_1': return `linear-gradient(135deg, #09090b 0%, #27272a 48%, #000000 100%)`;
+    case 'nebula_1': return `radial-gradient(circle at 50% 40%, #ec4899, #7c3aed 45%, #09090b 90%)`;
+    case 'color_blast': return `radial-gradient(circle at 50% 45%, #ffffff 35%, #38bdf8 60%, #f43f5e 80%, #facc15 100%)`;
+    case 'manga': return `repeating-radial-gradient(circle at 50% 40%, #ffffff 0 6px, #e5e7eb 6px 10px)`;
+        case 'stained_glass': return `conic-gradient(from 0deg, #7c3aed, #2563eb, #059669, #d97706, #dc2626, #7c3aed)`;
+    case 'topps_foil': return `linear-gradient(160deg, #e2e8f0 0%, #94a3b8 50%, #f8fafc 100%)`;
+    case 'topps_future': return `linear-gradient(160deg, #1e1b4b 0%, #ca8a04 52%, #0f172a 100%)`;
+    case 'topps_aqua_199': return `linear-gradient(160deg, #0891b2 0%, #67e8f9 50%, #164e63 100%)`;
+    case 'topps_gold_50': return `linear-gradient(160deg, #a16207 0%, #facc15 50%, #713f12 100%)`;
+    case 'topps_orange_25': return `linear-gradient(160deg, #c2410c 0%, #fb923c 50%, #7c2d12 100%)`;
+    case 'topps_red_5': return `linear-gradient(160deg, #991b1b 0%, #f87171 50%, #450a0a 100%)`;
+    case 'topps_lumber': return `repeating-linear-gradient(90deg, #92400e 0 10px, #b45309 10px 20px, #78350f 20px 28px)`;
+    case 'topps_super_1':
+    case 'topps_auto_1': return `repeating-radial-gradient(circle at 50% 45%, #fde047 0 6px, #eab308 6px 12px, #ca8a04 12px 18px)`;
+    default: return `linear-gradient(145deg, ${c1} 0%, #1e293b 65%, ${c2} 100%)`;
+  }
+}
+function renderCardHTML(card, mini = false) {
+  const pl = getPlayerById(card.playerId);
+  const isTopps = pl.collection === 'topps';
+  const par = PARALLELS[card.parallel];
+  const bgStyle = getParallelBgStyle(par.id, pl.c1, pl.c2);
+  const isLightFace = ['color_blast', 'manga', 'silver', 'topps_foil', 'topps_super_1', 'topps_auto_1'].includes(par.id);
+  const textColor = isLightFace ? '#0f172a' : '#ffffff';
+  const protClass = card.protection !== 'none' ? `prot-${card.protection}` : '';
+  const hasHolo = !isBaseCard(card);
+  if (card.isRedemption) {
+    return `
+    <div class="card-wrap ${mini ? 'mini' : ''} par-gold_10 ${protClass}">
+      <div class="card-3d" style="cursor:default;">
+        <div class="card-face" style="background:linear-gradient(145deg, #0c4a6e, #0284c7, #0f172a); color:#fff; padding:10px; justify-content:space-between; border-color:#38bdf8;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:9px; font-weight:900; background:#fbbf24; color:#111; padding:2px 5px; border-radius:4px;">${isTopps ? 'TOPPS REDEMPTION' : 'PANINI REDEMPTION'}</span>
+            <span style="font-size:12px;">${pl.flag}</span>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:10px; color:#bae6fd; font-weight:700;">AUTOGRAPH VOUCHER</div>
+            <div style="font-size:13px; font-weight:900; margin:4px 0;">${pl.name}</div>
+            <div style="font-size:9.5px; color:#fde047;">${par.name}</div>
+          </div>
+          <div style="background:repeating-linear-gradient(45deg,#94a3b8 0 4px,#cbd5e1 4px 8px); color:#0f172a; font-size:9px; font-weight:900; text-align:center; padding:5px; border-radius:5px;">
+            СКРЕТЧ-КОД ЗАКРЫТ
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  const serialTag = card.serial
+    ? `<span style="background:rgba(0,0,0,0.78); color:#fbbf24; border:1px solid rgba(251,191,36,0.55); padding:1px 5px; border-radius:4px; font-size:9px; font-weight:900;">${String(card.serial).padStart(card.printRun >= 100 ? 3 : 2, '0')}/${card.printRun}</span>`
+    : '';
+
+  const specialBadges = [
+    card.isJerseyMatch ? `<span style="background:#f59e0b; color:#111; font-size:8px; font-weight:900; padding:1px 4px; border-radius:3px;">🎯 JERSEY #${pl.jersey}</span>` : '',
+    card.isBookend ? `<span style="background:#8b5cf6; color:#fff; font-size:8px; font-weight:900; padding:1px 4px; border-radius:3px;">📘 BOOKEND</span>` : ''
+  ].filter(Boolean).join(' ');
+
+  return `
+  <div class="card-wrap ${mini ? 'mini' : ''} par-${par.id} ${protClass}">
+    <div class="card-3d ${card.flipped ? 'flipped' : ''}" onclick="flipCard('${card.uid}')">
+      <div class="card-face" style="background:${bgStyle}; color:${textColor};">
+        ${hasHolo ? '<div class="holo-sheen"></div>' : ''}
+
+        <svg viewBox="0 0 180 250" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;">
+          <defs>
+            <radialGradient id="spot_${card.uid}" cx="50%" cy="32%" r="55%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32"/>
+              <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+                    <rect width="180" height="250" fill="url(#spot_${card.uid})"/>
+          ${isTopps ? `
+            <rect x="6" y="6" width="168" height="238" rx="8" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2.5"/>
+            <polygon points="6,6 174,6 174,34 6,46" fill="rgba(15,23,42,0.55)"/>
+            <path d="M52 55 L128 55 L128 135 Q90 175 52 135 Z" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+          ` : `
+            <polygon points="0,0 64,0 0,82" fill="rgba(255,255,255,0.18)"/>
+            <polygon points="180,0 116,0 180,82" fill="rgba(255,255,255,0.18)"/>
+            <polygon points="0,250 56,178 0,158" fill="rgba(0,0,0,0.28)"/>
+            <polygon points="180,250 124,178 180,158" fill="rgba(0,0,0,0.28)"/>
+            <line x1="0" y1="82" x2="180" y2="158" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+            <line x1="180" y1="82" x2="0" y2="158" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+          `}
+
+          <g transform="translate(0, 6)">
+            <circle cx="92" cy="64" r="15" fill="${isLightFace ? '#1e293b' : '#eab68c'}"/>
+            <path d="M78 60 C79 47, 105 47, 106 60 C103 52, 81 52, 78 60 Z" fill="#1e1b18"/>
+            <path d="M66 92 L44 114 L52 122 L72 104 Z" fill="${pl.c1}" stroke="${pl.c2}" stroke-width="1.5"/>
+            <path d="M118 92 L138 112 L130 120 L112 104 Z" fill="${pl.c1}" stroke="${pl.c2}" stroke-width="1.5"/>
+            <path d="M64 86 L120 86 L114 146 L70 146 Z" fill="${pl.c1}" stroke="${pl.c2}" stroke-width="2.5"/>
+            <path d="M84 86 L92 95 L100 86" fill="none" stroke="${pl.c2}" stroke-width="2.5"/>
+            <line x1="74" y1="87" x2="76" y2="145" stroke="${pl.c2}" stroke-width="2" opacity="0.55"/>
+            <line x1="110" y1="87" x2="108" y2="145" stroke="${pl.c2}" stroke-width="2" opacity="0.55"/>
+            <text x="92" y="126" text-anchor="middle" fill="${pl.c2}" font-size="24" font-weight="900" font-family="sans-serif">${pl.jersey}</text>
+            <path d="M70 146 L114 146 L118 172 L95 172 L92 160 L89 172 L66 172 Z" fill="${pl.c2}" stroke="${pl.c1}" stroke-width="1.5"/>
+            <circle cx="126" cy="176" r="11" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+            <polygon points="126,170 131,174 129,180 123,180 121,174" fill="#0f172a"/>
+          </g>
+        </svg>
+
+        <div style="position:relative; z-index:3; display:flex; justify-content:space-between; align-items:center; padding:6px 8px;">
+         <span style="background:${isTopps ? '#f43f5e' : 'rgba(0,0,0,0.78)'}; color:${isTopps ? '#fff' : '#00f2fe'}; font-size:8.5px; font-weight:900; padding:2px 6px; border-radius:${isTopps ? '2px' : '4px'}; letter-spacing:0.6px;">${isTopps ? "TOPPS '26/27" : "PRIZM '26"}</span>
+          <div style="display:flex; align-items:center; gap:4px;">
+            ${pl.isRC ? '<span style="background:#ef4444; color:#fff; font-size:8px; font-weight:900; padding:1px 4px; border-radius:3px;">RC</span>' : ''}
+            <span style="font-size:14px;">${pl.flag}</span>
+          </div>
+        </div>
+
+        <div style="position:relative; z-index:3; padding:0 8px; display:flex; flex-direction:column; align-items:flex-start; gap:3px;">
+          ${serialTag}
+          ${specialBadges}
+        </div>
+
+        ${par.isAuto ? `
+        <div style="position:relative; z-index:5; margin:auto 12px 4px; background:rgba(255,255,255,0.92); border:1.5px solid #38bdf8; border-radius:5px; padding:2px 6px; text-align:center;">
+          <svg viewBox="0 0 120 24" width="100%" height="16">
+            <path d="M10 18 Q28 4 42 16 T76 11 T110 15" stroke="#1d4ed8" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          </svg>
+          <div style="font-size:6.5px; font-weight:900; color:#0f172a; letter-spacing:0.8px;">AUTHENTIC AUTOGRAPH</div>
+        </div>` : '<div style="flex:1;"></div>'}
+
+        <div style="position:relative; z-index:3; background:linear-gradient(90deg, rgba(11,15,23,0.95), rgba(26,33,50,0.96)); border-top:1.5px solid rgba(255,255,255,0.28); padding:6px 8px; color:#fff;">
+          <div style="font-size:${mini ? '10.5px' : '12.5px'}; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${pl.name}</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:2px;">
+            <span style="font-size:8.5px; color:#94a3b8; font-weight:700;">${pl.teamName} • ${pl.pos}</span>
+            <span style="font-size:8.5px; color:#fbbf24; font-weight:800;">${par.name}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-back">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.12); padding-bottom:4px;">
+            <strong style="color:${isTopps ? '#fda4af' : '#00f2fe'};">No. ${isTopps ? pl.id - 100 : pl.id} / 100</strong>
+            <span>${pl.flag} #${pl.jersey}</span>
+          </div>
+          <div style="margin-top:6px; font-weight:800; color:#fff; font-size:11.5px;">${pl.name}</div>
+          <div style="font-size:9px; color:#94a3b8;">${isTopps ? 'Topps Flagship EPL 2026/27' : '2026 FIFA World Cup™ Collection'}</div>
+          <div style="margin-top:8px; font-size:9.5px; line-height:1.45;">
+            <div>Параллель: <b style="color:#fbbf24;">${par.name}</b></div>
+            <div>Тираж: <b>${card.printRun ? `${card.serial}/${card.printRun}` : 'Нелимитированный'}</b></div>
+            <div>Состояние: <b style="color:${card.grade === 'GEM MINT 10' ? '#34d399' : '#93c5fd'};">${card.grade}</b></div>
+          </div>
+        </div>
+        <div style="text-align:center; border-top:1px solid rgba(255,255,255,0.1); padding-top:5px;">
+          <div style="font-size:8.5px; font-weight:800; color:#fbbf24;">AUTHENTIC COLLECTIBLE</div>
+          <div style="font-size:8px; color:#6b7280;">Нажми для переворота</div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ==========================================================================
+   7. ИГРОВАЯ ЛОГИКА: БРЕЙК, ЗАЩИТА, АЛЬБОМ И НАГРАДЫ
+   ========================================================================== */
+function showToast(msg, type = '') {
+  const stack = document.getElementById('toast-stack');
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.textContent = msg;
+  stack.appendChild(el);
+  setTimeout(() => { el.remove(); }, 3400);
+}
+
+function flipCard(uidStr) {
+  const stackItem = (state.packStack || []).find(x => x.card.uid === uidStr);
+  const c = (stackItem && stackItem.card) || state.desk.find(x => x.uid === uidStr) || state.showcase.find(x => x.uid === uidStr);
+  if (!c) return;
+  c.flipped = !c.flipped;
+  playSfx('flip');
+  renderAll();
+}
+function recordSpecialBinder(card) {
+  if (card.parallel === 'base' || card.isRedemption) return;
+  if (!state.specialBinder) state.specialBinder = {};
+  const key = `${card.parallel}_${card.playerId}`;
+  // Сохраняем лучший экземпляр этой параллели игрока на страницу Альбома
+  if (!state.specialBinder[key]) {
+    state.specialBinder[key] = Object.assign({}, card, { flipped: false, protection: 'none' });
+  }
+}
+function getWalkoutColor(parId) {
+  if (['black_1', 'auto_1', 'topps_super_1', 'topps_auto_1'].includes(parId)) return '#fbbf24';
+  if (parId === 'nebula_1') return '#ec4899';
+  if (parId === 'color_blast') return '#00f2fe';
+  if (parId === 'manga') return '#ffffff';
+  if (parId === 'stained_glass') return '#c084fc';
+  if (parId === 'green_5') return '#10b981';
+  if (['gold_10', 'auto_25', 'auto_99', 'topps_auto_99', 'topps_gold_50'].includes(parId)) return '#fbbf24';
+  if (['mojo_25', 'topps_orange_25', 'topps_lumber'].includes(parId)) return '#f59e0b';
+  if (['choice_red_49', 'topps_red_5'].includes(parId)) return '#ef4444';
+  return '#38bdf8';
+}
+function isWalkoutWorthy(card) {
+  const par = PARALLELS[card.parallel];
+  if (!par) return false;
+  if (par.isAuto || par.isCaseHit) return true;
+  if (par.printRun !== null && par.printRun <= 50) return true;
+  return false;
+}
+          let walkoutTimers = [];
+
+function clearWalkoutTimers() {
+  walkoutTimers.forEach(t => clearTimeout(t));
+  walkoutTimers = [];
+}
+
+function triggerWalkout(card) {
+  if (!card || card.walkoutShown) return;
+  card.walkoutShown = true;
+
+  clearWalkoutTimers();
+  const pl = getPlayerById(card.playerId);
+  const par = PARALLELS[card.parallel];
+  const color = getWalkoutColor(par.id);
+  const overlay = document.getElementById('walkout-overlay');
+  const content = document.getElementById('walkout-content');
+  overlay.style.setProperty('--wo-color', color);
+
+  const serialText = card.serial ? ` • ${String(card.serial).padStart(card.printRun >= 100 ? 3 : 2, '0')}/${card.printRun}` : '';
+  const tagText = card.isRedemption
+    ? (pl.collection === 'topps' ? '🎟️ TOPPS REDEMPTION' : '🎟️ PANINI REDEMPTION')
+    : par.isAuto
+      ? '✍️ AUTOGRAPH HIT'
+      : par.isCaseHit
+        ? '💎 CASE HIT SSP'
+        : par.printRun === 1
+          ? '👑 ONE OF ONE (1/1)'
+          : '🔥 RARE PARALLEL';
+
+  const posNames = { FW: 'НАПАДАЮЩИЙ (FW)', MF: 'ПОЛУЗАЩИТНИК (MF)', DF: 'ЗАЩИТНИК (DF)', GK: 'ВРАТАРЬ (GK)' };
+
+  const renderFinalCardStage = () => {
+    clearWalkoutTimers();
+    playSfx('hit');
+    content.innerHTML = `
+      <div style="font-size:13px; font-weight:900; letter-spacing:2px; color:${color}; text-transform:uppercase; text-shadow:0 0 16px ${color};">
+        ${tagText}
+      </div>
+      <div style="font-size:32px; line-height:1;">${pl.flag}</div>
+      <div style="font-size:13px; font-weight:800; color:#e5e7eb;">
+        ${pl.teamName} • ${pl.pos} • <span style="color:${color};">${par.name}${serialText}</span>
+      </div>
+      <div style="margin:6px 0; transform:scale(1.08); filter:drop-shadow(0 0 24px ${color}); animation: woReveal 0.35s ease;">
+        ${renderCardHTML(card, false)}
+      </div>
+      <button class="start-btn" style="max-width:260px; padding:12px;" onclick="closeWalkout()">✨ Забрать карту</button>
+    `;
+  };
+
+  // ШАГ 1 (0.0 сек): Только Флаг сборной и свечение лучей
+  playSfx('flip');
+  overlay.classList.add('active');
+  content.innerHTML = `
+    <div style="font-size:11px; font-weight:800; letter-spacing:3px; color:#9ca3af;">WALKOUT...</div>
+    <div style="font-size:84px; line-height:1.1; filter:drop-shadow(0 0 25px ${color}); animation: woReveal 0.35s ease;">${pl.flag}</div>
+    <div style="font-size:18px; font-weight:900; color:#fff; letter-spacing:1px;">${pl.teamName.toUpperCase()}</div>
+    <button id="wo-skip-btn" class="mini-btn" style="margin-top:24px; opacity:0.7;">⏩ Показать сразу</button>
+  `;
+  document.getElementById('wo-skip-btn').onclick = renderFinalCardStage;
+
+  // ШАГ 2 (0.9 сек): Позиция игрока
+  walkoutTimers.push(setTimeout(() => {
+    playSfx('flip');
+    content.innerHTML = `
+      <div style="font-size:68px; line-height:1; filter:drop-shadow(0 0 20px ${color});">${pl.flag}</div>
+      <div style="font-size:16px; font-weight:800; color:#cbd5e1;">${pl.teamName}</div>
+      <div style="font-size:22px; font-weight:900; color:#fff; background:rgba(255,255,255,0.1); padding:6px 16px; border-radius:10px; border:1px solid ${color}; animation: woReveal 0.3s ease;">
+        ${posNames[pl.pos] || pl.pos}
+      </div>
+      <button id="wo-skip-btn" class="mini-btn" style="margin-top:20px; opacity:0.7;">⏩ Показать сразу</button>
+    `;
+       document.getElementById('wo-skip-btn').onclick = renderFinalCardStage;
+  }, 1300));
+  // ШАГ 3 (2.6 сек): Тираж / Автограф / Редкость параллели
+  walkoutTimers.push(setTimeout(() => {
+    playSfx('snap');
+    content.innerHTML = `
+      <div style="font-size:54px; line-height:1;">${pl.flag} • <span style="font-size:24px; vertical-align:middle;">${pl.pos}</span></div>
+      <div style="font-size:15px; font-weight:900; letter-spacing:2px; color:${color}; margin-top:4px;">${tagText}</div>
+      <div style="font-size:24px; font-weight:900; color:#fff; text-shadow:0 0 20px ${color}; padding:8px 18px; border-radius:12px; background:rgba(0,0,0,0.6); border:2px solid ${color}; animation: woReveal 0.3s ease;">
+        ${par.name}${serialText}
+      </div>
+      <button id="wo-skip-btn" class="mini-btn" style="margin-top:18px; opacity:0.7;">⏩ Показать сразу</button>
+    `;
+    document.getElementById('wo-skip-btn').onclick = renderFinalCardStage;
+  }, 2600));
+  // ШАГ 4 (3.9 сек): Выход самой карты со свечением
+  walkoutTimers.push(setTimeout(() => {
+    renderFinalCardStage();
+  }, 3900));
+}
+
+function closeWalkout() {
+  clearWalkoutTimers();
+  document.getElementById('walkout-overlay').classList.remove('active');
+  renderAll();
+}
+
+function ripCurrentPack() {
+  if (!state.currentPack) return;
+  playSfx('rip');
+  const pack = state.currentPack;
+  state.currentPack = null;
+  state.stats.packsOpened++;
+  if (state.stats.packsOpened % 5 === 0) generateNewBounty();
+
+  state.packStack = [];
+  pack.cards.forEach((c, idx) => {
+    const par = PARALLELS[c.parallel];
+    recordRainbow(c);
+    if (par.isAuto) state.stats.autosHit++;
+    if (par.isCaseHit) state.stats.caseHits++;
+    if (par.printRun === 1) state.stats.oneOfOnes++;
+    state.packStack.push({
+      card: c,
+      index: idx + 1,
+      total: pack.cards.length
+    });
+  });
+
+  if (pack.isHotPack) {
+    playSfx('hit');
+    showToast('🔥 НЕВЕРОЯТНО! ВЫ ПОЙМАЛИ СКРЫТЫЙ HOT PACK (10/10 ХИТОВ)!', 'gold');
+  }
+
+  if (!state.tutorialDone && state.tutorialStep === 1) state.tutorialStep = 2;
+
+  if (state.packStack.length > 0 && isWalkoutWorthy(state.packStack[0].card)) {
+    triggerWalkout(state.packStack[0].card);
+  }
+
+  saveGame();
+  renderAll();
+}
+
+function checkNextStackWalkout() {
+  if (state.packStack && state.packStack.length > 0 && isWalkoutWorthy(state.packStack[0].card)) {
+    triggerWalkout(state.packStack[0].card);
+  } else if (!state.packStack || state.packStack.length === 0) {
+    showToast('✅ Весь пак разобран!');
+  }
+}
+function getTopStackCard() {
+  return (state.packStack && state.packStack.length > 0) ? state.packStack[0].card : null;
+}
+
+function stackProtect(protType) {
+  const c = getTopStackCard();
+  if (!c) return;
+
+  if (protType === 'sleeve') {
+    if (c.protection !== 'none') return showToast('На эту карту уже надета защита!', 'red');
+    if (state.sleeves <= 0) return showToast('Нет пенни-сливов! Купите в магазине.', 'red');
+    state.sleeves--;
+    c.protection = 'sleeve';
+    playSfx('snap');
+    showToast('🛡️ Надет пенни-слив! Теперь можно убрать в Топлоадер.');
+  } else if (protType === 'toploader') {
+    if (c.protection === 'none') return showToast('Сначала наденьте на карту 🛡️ Слив, а затем Топлоадер!', 'red');
+    if (c.protection !== 'sleeve') return showToast('Топлоадер можно надеть только поверх пенни-слива!', 'red');
+    if (state.toploaders <= 0) return showToast('Нет топлоадеров! Купите в магазине.', 'red');
+    state.toploaders--;
+    c.protection = 'sleeve_toploader';
+    playSfx('snap');
+    showToast('🧊 Карта упакована в Слив + Топлоадер!');
+  } else if (protType === 'onetouch') {
+    if (c.protection !== 'none') return showToast('В магнитный One-Touch можно положить только карту без слива/топлоадера!', 'red');
+    if (state.onetouch <= 0) return showToast('Нет магнитных кейсов One-Touch!', 'red');
+    state.onetouch--;
+    c.protection = 'onetouch';
+    playSfx('snap');
+    showToast('🧲 Карта защёлкнута в магнитный кейс One-Touch UV!');
+  }
+
+  if (!state.tutorialDone && state.tutorialStep === 2) state.tutorialStep = 3;
+  saveGame();
+  renderAll();
+}
+
+let pendingReplaceNewCard = null;
+
+function disposeCardAuto(card) {
+  const pl = getPlayerById(card.playerId);
+  const par = PARALLELS[card.parallel];
+  if (isAuctionOnly(card)) {
+    if (state.auctions.length < 3) {
+      const target = calculateAuctionTarget(card);
+      const startBid = Math.max(200, Math.round(target * 0.45));
+      state.auctions.push({
+        lotId: uid(),
+        card,
+        currentBid: startBid,
+        targetPrice: target,
+        leader: 'Стартовая ставка',
+        secondsLeft: 18,
+        extendedCount: 0,
+        isBountyMatch: matchesBounty(card)
+      });
+      playSfx('gavel');
+      showToast(`🔨 ${pl.name} (${par.name}) отправлена на Аукцион Goldin!`, 'gold');
+    } else {
+      state.showcase.unshift(card);
+      showToast(`🏆 Слоты аукциона заняты — ${pl.name} (${par.name}) сохранена на Витрине!`, 'gold');
+    }
+  } else {
+    const val = getQuickSellPrice(card);
+    state.coins += val;
+    playSfx('snap');
+    showToast(`⚡ ${pl.name} (${par.name}) продана за +${val} 🪙`);
+  }
+}
+function getBinderSpecKey(card) {
+  return `${card.parallel}_${card.playerId}`;
+}
+
+function stackToBinder() {
+  const c = getTopStackCard();
+  if (!c) return;
+  if (c.isRedemption) return showToast('Сначала активируйте ваучер Redemption!', 'red');
+  const col = getCollectionOfCard(c);
+  if (col === 'topps' && !state.toppsBinderOwned) {
+    return showToast('Сначала купите Фирменный Альбом Topps 26/27 в Магазине!', 'red');
+  }
+    if (isBaseCard(c)) {
+    const existing = state.binder[c.playerId];
+    if (!existing) {
+      state.packStack.shift();
+      state.binder[c.playerId] = c;
+      playSfx('flip');
+      showToast('📖 Базовая карта добавлена в Альбом!');
+      checkMilestonesAndTeams();
+      checkNextStackWalkout();
+      saveGame();
+      renderAll();
+      return;
+    }
+    openReplaceCompareModal(existing, c, 'base');
+    return;
+  }
+
+  if (!state.specialBinder) state.specialBinder = {};
+  const specKey = getBinderSpecKey(c);
+  const existingSpec = state.specialBinder[specKey];
+
+  if (!existingSpec) {
+    state.packStack.shift();
+    state.specialBinder[specKey] = c;
+    playSfx('flip');
+    showToast(`📖 Карта (${PARALLELS[c.parallel].name}) убрана в профильный раздел Альбома!`);
+    checkNextStackWalkout();
+    saveGame();
+    renderAll();
+    return;
+  }
+
+  openReplaceCompareModal(existingSpec, c, 'spec');
+}
+
+let pendingReplaceMode = 'base';
+
+function openReplaceCompareModal(existingCard, newCard, mode) {
+  pendingReplaceNewCard = newCard;
+  pendingReplaceMode = mode;
+  const oldPar = PARALLELS[existingCard.parallel];
+  const newPar = PARALLELS[newCard.parallel];
+
+  document.getElementById('replace-compare-grid').innerHTML = `
+    <div style="display:flex; flex-direction:column; align-items:center; gap:4px;">
+      <span style="font-size:10.5px; font-weight:800; color:#93c5fd;">СЕЙЧАС В АЛЬБОМЕ</span>
+      ${renderCardHTML(existingCard, true)}
+      <span style="font-size:10px; color:var(--gold); font-weight:700;">${oldPar.name}${existingCard.serial ? ` (${existingCard.serial}/${existingCard.printRun})` : ''}</span>
+    </div>
+    <div style="display:flex; flex-direction:column; align-items:center; gap:4px;">
+      <span style="font-size:10.5px; font-weight:800; color:var(--lime);">НОВАЯ КАРТА</span>
+      ${renderCardHTML(newCard, true)}
+      <span style="font-size:10px; color:var(--gold); font-weight:700;">${newPar.name}${newCard.serial ? ` (${newCard.serial}/${newCard.printRun})` : ''}</span>
+    </div>
+  `;
+
+  const oldActionLabel = isAuctionOnly(existingCard) ? 'старую на Аукцион Goldin' : `старую продать за +${getQuickSellPrice(existingCard)} 🪙`;
+  const newActionLabel = isAuctionOnly(newCard) ? 'новую на Аукцион Goldin' : `новую продать за +${getQuickSellPrice(newCard)} 🪙`;
+
+  document.getElementById('replace-actions-box').innerHTML = `
+    <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="resolveBinderReplace(true)">
+      🔄 Оставить НОВУЮ в Альбоме (${oldActionLabel})
+    </button>
+    <button class="btn btn-emerald" style="width:100%; justify-content:center;" onclick="resolveBinderReplace(false)">
+      ✅ Оставить СТАРУЮ в Альбоме (${newActionLabel})
+    </button>
+    <button class="btn" style="width:100%; justify-content:center;" onclick="closeModal('modal-replace')">
+      Отмена (вернуться к карте)
+    </button>
+  `;
+
+  openModal('modal-replace');
+}
+
+function resolveBinderReplace(keepNew) {
+  if (!pendingReplaceNewCard) return;
+  const newCard = pendingReplaceNewCard;
+  pendingReplaceNewCard = null;
+  state.packStack.shift();
+  closeModal('modal-replace');
+
+  if (pendingReplaceMode === 'base') {
+    const oldCard = state.binder[newCard.playerId];
+    if (keepNew) {
+      state.binder[newCard.playerId] = newCard;
+      if (oldCard) disposeCardAuto(oldCard);
+    } else {
+      disposeCardAuto(newCard);
+    }
+    checkMilestonesAndTeams();
+  } else {
+    const specKey = getBinderSpecKey(newCard);
+    const oldSpec = state.specialBinder[specKey];
+    if (keepNew) {
+      state.specialBinder[specKey] = newCard;
+      if (oldSpec) disposeCardAuto(oldSpec);
+    } else {
+      disposeCardAuto(newCard);
+    }
+  }
+
+  checkNextStackWalkout();
+  saveGame();
+  renderAll();
+}
+function stackQuickSell() {
+  const c = getTopStackCard();
+  if (!c) return;
+  if (isAuctionOnly(c)) {
+    return showToast('Карты < /50, Авто и Кейс-хиты продаются только на Аукционе Goldin!', 'red');
+  }
+  const val = getQuickSellPrice(c);
+  state.packStack.shift();
+  state.coins += val;
+  playSfx('snap');
+  showToast(`⚡ Продано: +${val} 🪙`);
+  checkNextStackWalkout();
+  saveGame();
+  renderAll();
+}
+
+function stackToAuction() {
+  const c = getTopStackCard();
+  if (!c) return;
+  if (state.auctions.length >= 3) {
+    return showToast('Все 3 слота Аукциона Goldin заняты! Завершите один из лотов.', 'red');
+  }
+  if (c.isRedemption) return showToast('Сначала активируйте ваучер Redemption!', 'red');
+  if (!isAuctionOnly(c)) {
+    return showToast('На Аукцион принимаются только карты тиражом < /50, Авто, Кейс-хиты и 1/1!', 'red');
+  }
+  state.packStack.shift();
+  const target = calculateAuctionTarget(c);
+  const startBid = Math.max(200, Math.round(target * 0.45));
+  state.auctions.push({
+    lotId: uid(),
+    card: c,
+    currentBid: startBid,
+    targetPrice: target,
+    leader: 'Стартовая ставка',
+    secondsLeft: 18,
+    extendedCount: 0,
+    isBountyMatch: matchesBounty(c)
+  });
+  playSfx('gavel');
+  showToast('🔨 Лот выставлен на Аукцион Goldin!', 'gold');
+  checkNextStackWalkout();
+  saveGame();
+  renderAll();
+}
+function stackToShowcase() {
+  const c = getTopStackCard();
+  if (!c) return;
+  if (c.isRedemption) return showToast('Сначала активируйте ваучер Redemption!', 'red');
+  if (c.protection === 'none') {
+    return showToast('Сначала наденьте Слив, Топлоадер или One-Touch!', 'red');
+  }
+  state.packStack.shift();
+  state.showcase.unshift(c);
+  playSfx('snap');
+  showToast('🏆 Карта помещена на Витрину!');
+  checkNextStackWalkout();
+  saveGame();
+  renderAll();
+}
+function stackRedeem() {
+  const c = getTopStackCard();
+  if (!c || !c.isRedemption) return;
+  c.isRedemption = false;
+  c.protection = 'onetouch';
+  playSfx('hit');
+  showToast('🎟️ Ваучер активирован! Физический автограф в кейсе One-Touch!', 'gold');
+  saveGame();
+  renderAll();
+}
+function skipBaseToHitZone() {
+  if (!state.packStack || state.packStack.length === 0) return;
+  let added = 0;
+  let sold = 0;
+  let earned = 0;
+
+  while (state.packStack.length > 0 && isBaseCard(state.packStack[0].card)&& !state.packStack[0].card.isRedemption) {
+    const item = state.packStack.shift();
+    const c = item.card;
+    const canStore = getCollectionOfCard(c) === 'panini' || state.toppsBinderOwned;
+    if (canStore && !state.binder[c.playerId]) {
+      state.binder[c.playerId] = c;
+      added++;
+    } else {
+      sold++;
+      earned += getQuickSellPrice(c);
+    }
+  }
+
+  state.coins += earned;
+  checkMilestonesAndTeams();
+  playSfx('flip');
+
+  if (added > 0 || sold > 0) {
+    showToast(`⏩ База промотана: +${added} в альбом, ${sold} дублей (+${earned} 🪙)`);
+  }
+
+  // Если остановились на крупном хите — включаем Волкаут!
+  if (state.packStack.length > 0 && isWalkoutWorthy(state.packStack[0].card)) {
+    triggerWalkout(state.packStack[0].card);
+  }
+
+  saveGame();
+  renderAll();
+}
+function openNextQueuedPack() {
+  if (state.packQueue.length === 0 || state.currentPack) return;
+  state.currentPack = state.packQueue.shift();
+  saveGame();
+  renderAll();
+}
+
+function quickBreakBox() {
+  if (state.packQueue.length === 0 && !state.currentPack) return;
+  const allPacks = [];
+  if (state.currentPack) { allPacks.push(state.currentPack); state.currentPack = null; }
+  while (state.packQueue.length > 0) allPacks.push(state.packQueue.shift());
+
+  let newInBinder = 0;
+  let dupCoins = 0;
+  let hitsKept = 0;
+
+  allPacks.forEach(pk => {
+    state.stats.packsOpened++;
+    pk.cards.forEach(c => {
+      const par = PARALLELS[c.parallel];
+      recordRainbow(c);
+      if (par.isAuto) state.stats.autosHit++;
+      if (par.isCaseHit) state.stats.caseHits++;
+      if (par.printRun === 1) state.stats.oneOfOnes++;
+
+        if (isBaseCard(c) && !c.isRedemption) {
+        const canStore = getCollectionOfCard(c) === 'panini' || state.toppsBinderOwned;
+        if (canStore && !state.binder[c.playerId]) {
+          state.binder[c.playerId] = c;
+          newInBinder++;
+        } else {
+          dupCoins += getQuickSellPrice(c);
+        }
+      } else {
+                if (!state.packStack) state.packStack = [];
+        state.packStack.push(c);
+        hitsKept++;
+      }
+    });
+  });
+  state.packStack = state.packStack.map((item, idx, arr) => {
+    const cardObj = item.card ? item.card : item;
+    return { card: cardObj, index: idx + 1, total: arr.length };
+  });
+
+  state.coins += dupCoins;
+  playSfx('hit');
+  checkMilestonesAndTeams();
+  showToast(`⚡ Быстрый брейк: +${newInBinder} в альбом, +${dupCoins} 🪙 за дубли, на столе ${hitsKept} хитов!`, 'gold');
+  checkNextStackWalkout();
+  saveGame();
+  renderAll();
+}
+
+function redeemVoucher(uidStr) {
+  const idx = state.desk.findIndex(x => x.uid === uidStr);
+  if (idx === -1) return;
+  const c = state.desk[idx];
+  c.isRedemption = false;
+  c.protection = 'onetouch'; // Panini присылает в запаянном магнитном кейсе!
+  playSfx('hit');
+  showToast('🎟️ Ваучер активирован! Физический автограф в кейсе One-Touch на столе!', 'gold');
+  saveGame();
+  renderAll();
+}
+
+function protectCard(uidStr, protType) {
+  const c = state.desk.find(x => x.uid === uidStr) || state.showcase.find(x => x.uid === uidStr);
+  if (!c) return;
+  if (protType === 'sleeve') {
+    if (state.sleeves <= 0) return showToast('Нет пенни-сливов! Купите в магазине.', 'red');
+    state.sleeves--;
+    c.protection = 'sleeve';
+  } else if (protType === 'toploader') {
+    if (state.toploaders <= 0) return showToast('Нет топлоадеров! Купите в магазине.', 'red');
+    if (c.protection === 'none' && state.sleeves > 0) state.sleeves--;
+    state.toploaders--;
+    c.protection = 'sleeve_toploader';
+  } else if (protType === 'onetouch') {
+    if (state.onetouch <= 0) return showToast('Нет магнитных кейсов One-Touch!', 'red');
+    state.onetouch--;
+    c.protection = 'onetouch';
+  }
+  playSfx('snap');
+  if (!state.tutorialDone && state.tutorialStep === 2) state.tutorialStep = 3;
+  saveGame();
+  renderAll();
+}
+
+function moveToShowcase(uidStr) {
+  const idx = state.desk.findIndex(x => x.uid === uidStr);
+  if (idx === -1) return;
+  const c = state.desk[idx];
+  if (c.protection === 'none') {
+    return showToast('Сначала наденьте слив, топлоадер или One-Touch!', 'red');
+  }
+  state.desk.splice(idx, 1);
+  state.showcase.unshift(c);
+  playSfx('snap');
+  showToast('🏆 Карта помещена на Витрину!');
+  saveGame();
+  renderAll();
+}
+
+function putCardInBinder(uidStr) {
+  const idx = state.desk.findIndex(x => x.uid === uidStr);
+  if (idx === -1) return;
+  const c = state.desk[idx];
+  if (c.isRedemption) return showToast('Сначала активируйте ваучер Redemption!', 'red');
+  const existing = state.binder[c.playerId];
+  state.desk.splice(idx, 1);
+  state.binder[c.playerId] = c;
+  if (existing) {
+    state.desk.push(existing);
+    showToast('Слот в альбоме обновлён! Прежняя карта вернулась на стол.');
+  } else {
+    showToast('📖 Карта добавлена в Альбом!');
+  }
+  playSfx('flip');
+  checkMilestonesAndTeams();
+  saveGame();
+  renderAll();
+}
+
+function autoSortBaseToBinder() {
+  let added = 0;
+  let sold = 0;
+  let earned = 0;
+    const remaining = [];
+  (state.packStack || []).forEach(item => {
+    const c = item.card;
+    if (isBaseCard(c) && !c.isRedemption) {
+          const canStore = getCollectionOfCard(c) === 'panini' || state.toppsBinderOwned;
+      if (canStore && !state.binder[c.playerId]) {
+        state.binder[c.playerId] = c;
+        added++;
+      } else {
+        sold++;
+        earned += getQuickSellPrice(c);
+      }
+    } else {
+      remaining.push(c);
+    }
+  });
+  state.packStack = remaining.map((c, idx) => ({ card: c, index: idx + 1, total: remaining.length }));
+    state.coins += earned;
+  playSfx('flip');
+  checkMilestonesAndTeams();
+  showToast(`📖 В альбом: +${added} • Продано дублей: ${sold} (+${earned} 🪙)`);
+  saveGame();
+  renderAll();
+}
+  function isNonRareInsertOrPrizm(card) {
+  if (!card || card.isRedemption || isBaseCard(card)) return false;
+  const p = PARALLELS[card.parallel];
+  return p && !p.isAuto && !p.isCaseHit && p.printRun === null;
+}
+function autoSortInsertsToBinder() {
+  let added = 0;
+  let sold = 0;
+  let earned = 0;
+  const remaining = [];
+  if (!state.specialBinder) state.specialBinder = {};
+  (state.packStack || []).forEach(item => {
+    const c = item.card;
+    if (isNonRareInsertOrPrizm(c)) {
+      const specKey = getBinderSpecKey(c);
+      if (!state.specialBinder[specKey]) {
+        state.specialBinder[specKey] = c;
+        added++;
+      } else {
+        sold++;
+        earned += getQuickSellPrice(c);
+      }
+    } else {
+      remaining.push(c);
+    }
+  });
+  state.packStack = remaining.map((c, idx) => ({ card: c, index: idx + 1, total: remaining.length }));
+  state.coins += earned;
+  playSfx('flip');
+  showToast(`✨ Инсерты в альбом: +${added} • Продано дублей: ${sold} (+${earned} 🪙)`);
+  checkNextStackWalkout();
+  saveGame();
+  renderAll();
+}
+function returnShowcaseToBinder(uidStr) {
+  const idx = state.showcase.findIndex(x => x.uid === uidStr);
+  if (idx === -1) return;
+  const c = state.showcase[idx];
+  if (isBaseCard(c)) {
+    if (state.binder[c.playerId]) return showToast('Этот базовый игрок уже есть в Альбоме!', 'red');
+    state.showcase.splice(idx, 1);
+    state.binder[c.playerId] = c;
+    checkMilestonesAndTeams();
+  } else {
+    if (!state.specialBinder) state.specialBinder = {};
+    const specKey = getBinderSpecKey(c);
+    if (state.specialBinder[specKey]) return showToast('Эта параллель игрока уже лежит в Альбоме!', 'red');
+    state.showcase.splice(idx, 1);
+    state.specialBinder[specKey] = c;
+  }
+  playSfx('flip');
+  showToast('📖 Карта возвращена с Витрины в Альбом!');
+  saveGame();
+  renderAll();
+}
+function sellFromBaseBinder(playerId) {
+  const c = state.binder[playerId];
+  if (!c) return;
+
+  if (isAuctionOnly(c)) {
+    if (state.auctions.length >= 3) {
+      return showToast('Все 3 слота Аукциона Goldin заняты! Завершите один из лотов.', 'red');
+    }
+    delete state.binder[playerId];
+    const target = calculateAuctionTarget(c);
+    const startBid = Math.max(200, Math.round(target * 0.45));
+    state.auctions.push({
+      lotId: uid(),
+      card: c,
+      currentBid: startBid,
+      targetPrice: target,
+      leader: 'Стартовая ставка',
+      secondsLeft: 18,
+      extendedCount: 0,
+      isBountyMatch: matchesBounty(c)
+    });
+    playSfx('gavel');
+    showToast('🔨 Карта из Альбома выставлена на Аукцион Goldin!', 'gold');
+  } else {
+    const val = getQuickSellPrice(c);
+    delete state.binder[playerId];
+    state.coins += val;
+    playSfx('snap');
+    showToast(`⚡ Карта из Альбома продана: +${val} 🪙`);
+  }
+
+  saveGame();
+  renderAll();
+}
+
+function sellFromSpecialBinder(specKey) {
+  const c = (state.specialBinder || {})[specKey];
+  if (!c) return;
+
+  if (isAuctionOnly(c)) {
+    if (state.auctions.length >= 3) {
+      return showToast('Все 3 слота Аукциона Goldin заняты! Завершите один из лотов.', 'red');
+    }
+    delete state.specialBinder[specKey];
+    const target = calculateAuctionTarget(c);
+    const startBid = Math.max(200, Math.round(target * 0.45));
+    state.auctions.push({
+      lotId: uid(),
+      card: c,
+      currentBid: startBid,
+      targetPrice: target,
+      leader: 'Стартовая ставка',
+      secondsLeft: 18,
+      extendedCount: 0,
+      isBountyMatch: matchesBounty(c)
+    });
+    playSfx('gavel');
+    showToast('🔨 Редкая карта из Альбома отправлена на Аукцион Goldin!', 'gold');
+  } else {
+    const val = getQuickSellPrice(c);
+    delete state.specialBinder[specKey];
+    state.coins += val;
+    playSfx('snap');
+    showToast(`⚡ Карта из Альбома продана: +${val} 🪙`);
+  }
+
+  saveGame();
+  renderAll();
+}
+function quickSellCard(uidStr, fromShowcase = false) {
+  const arr = fromShowcase ? state.showcase : state.desk;
+  const idx = arr.findIndex(x => x.uid === uidStr);
+  if (idx === -1) return;
+  const c = arr[idx];
+  if (isAuctionOnly(c)) {
+    return showToast('Карты тиражом < /50, Авто и Кейс-хиты продаются только через Аукцион Goldin!', 'red');
+  }
+  const val = getQuickSellPrice(c);
+  arr.splice(idx, 1);
+  state.coins += val;
+  playSfx('snap');
+  showToast(`⚡ Быстрая продажа: +${val} 🪙`);
+  saveGame();
+  renderAll();
+}
+
+function checkMilestonesAndTeams() {
+  // 1. Проверка закрытия 10 групп сборных
+    ALL_TEAMS.forEach(team => {
+    if (state.completedTeams[team.id]) return;
+    const teamPlayers = ALL_PLAYERS.filter(p => p.teamId === team.id);
+    const allCollected = teamPlayers.every(p => Boolean(state.binder[p.id]));
+    if (allCollected) {
+      state.completedTeams[team.id] = true;
+      state.coins += team.bonus;
+      if (!state.unlockedMats.includes(team.id)) state.unlockedMats.push(team.id);
+      playSfx('hit');
+      showToast(`🏅 КОМАНДА ЗАКРЫТА: ${team.flag} ${team.name}! +${team.bonus} 🪙 и коврик "${team.matName}"!`, 'gold');
+    }
+  });
+
+  // 2. Проверка общих рубежей (25, 50, 100 карт)
+  const totalCount = Object.keys(state.binder).length;
+  if (totalCount >= 25 && !state.unlockedMats.includes('prizm_neon')) {
+    state.unlockedMats.push('prizm_neon');
+    state.coins += 2500;
+    showToast('🎉 Рубеж 25/100! Открыт Неоновый коврик Prizm + 2 500 🪙!', 'gold');
+  }
+  if (totalCount >= 50 && !state.unlockedThemes.includes('goldin')) {
+    state.unlockedThemes.push('goldin');
+    state.coins += 5000;
+    showToast('🏛️ Рубеж 50/100! Открыт фон "Аукционный зал Goldin" + 5 000 🪙!', 'gold');
+  }
+  if (totalCount >= 100 && !state.unlockedMats.includes('champion_100')) {
+    state.unlockedMats.push('champion_100');
+    state.unlockedThemes.push('champion');
+    state.coins += 25000;
+    playSfx('hit');
+    showToast('👑 АБСОЛЮТНЫЙ ЧЕМПИОН 100/100! Открыт Чемпионский фон, золотой мат и +25 000 🪙!', 'gold');
+  }
+}
+/* ==========================================================================
+   8. ЖИВОЙ АУКЦИОН GOLDIN (EXTENDED BIDDING + BOUNTY)
+   ========================================================================== */
+const BIDDER_NAMES = ['MessiVault_NY', 'ZurichBreaker', 'TokyoHobby', 'MadridCollector', 'GoldinVIP_88', 'LondonPrizm', 'RioCardKing', 'MunichRare'];
+
+function generateNewBounty() {
+  const templates = [
+    { type: 'team', teamId: 'ARG', label: 'Любая аукционная карта сборной Аргентины 🇦🇷' },
+    { type: 'team', teamId: 'ESP', label: 'Любая аукционная карта сборной Испании 🇪🇸' },
+    { type: 'team', teamId: 'LEG', label: 'Любая карта Легенды ЧМ 👑 (тираж < /50, Авто или Кейс-хит)' },
+    { type: 'rc', label: 'Любая аукционная карта новичка (RC)' },
+    { type: 'auto', label: 'Любой Автограф (Prizm Signatures / Gold Vinyl)' },
+    { type: 'low', label: 'Любая сверхредкая карта тиражом /10 или ниже' },
+    ...(state.toppsLicenseOwned ? [
+      { type: 'team', teamId: 'ARS', label: 'Любая аукционная карта Arsenal 🔴 (Topps 26/27)' },
+      { type: 'team', teamId: 'MCI', label: 'Любая аукционная карта Man City 🩵 (Topps 26/27)' },
+      { type: 'team', teamId: 'LIV', label: 'Любая аукционная карта Liverpool 🔥 (Topps 26/27)' }
+    ] : []),
+  ];
+  state.bounty = templates[Math.floor(Math.random() * templates.length)];
+}
+
+function matchesBounty(card) {
+  if (!state.bounty) return false;
+  const pl = getPlayerById(card.playerId);
+  const par = PARALLELS[card.parallel];
+  switch (state.bounty.type) {
+    case 'team': return pl.teamId === state.bounty.teamId;
+    case 'rc': return pl.isRC;
+    case 'auto': return par.isAuto;
+    case 'low': return par.printRun !== null && par.printRun <= 10;
+    default: return false;
+  }
+}
+
+function calculateAuctionTarget(card) {
+  const pl = getPlayerById(card.playerId);
+  const par = PARALLELS[card.parallel];
+  let base = par.aucMin + Math.floor(Math.random() * (par.aucMax - par.aucMin + 1));
+
+  if (pl.isStar || pl.isRC) base = Math.round(base * 1.25);
+  if (card.isJerseyMatch) base = Math.round(base * 1.25);
+  if (card.isBookend) base = Math.round(base * 1.15);
+  if (card.grade === 'GEM MINT 10') base = Math.round(base * 1.20);
+    if (card.protection === 'toploader' || card.protection === 'sleeve_toploader') base = Math.round(base * 1.08);
+  if (card.protection === 'onetouch') base = Math.round(base * 1.15);
+  if (matchesBounty(card)) base = Math.round(base * 1.30);
+
+  return base;
+}
+
+function sendToAuction(uidStr, fromShowcase = false) {
+  if (state.auctions.length >= 3) {
+    return showToast('Все 3 слота Аукциона Goldin заняты! Дождитесь завершения торгов.', 'red');
+  }
+  const arr = fromShowcase ? state.showcase : state.desk;
+  const idx = arr.findIndex(x => x.uid === uidStr);
+  if (idx === -1) return;
+  const c = arr[idx];
+  if (c.isRedemption) return showToast('Сначала активируйте ваучер Redemption!', 'red');
+  if (!isAuctionOnly(c)) {
+    return showToast('На Аукцион Goldin принимаются только карты тиражом < /50, Автографы, Кейс-хиты и 1/1!', 'red');
+  }
+
+  arr.splice(idx, 1);
+  const target = calculateAuctionTarget(c);
+  const startBid = Math.max(200, Math.round(target * 0.45));
+
+  state.auctions.push({
+    lotId: uid(),
+    card: c,
+    currentBid: startBid,
+    targetPrice: target,
+    leader: 'Стартовая ставка',
+    secondsLeft: 18,
+    extendedCount: 0,
+    isBountyMatch: matchesBounty(c)
+  });
+
+  playSfx('gavel');
+  showToast('🔨 Лот выставлен на Аукцион Goldin!', 'gold');
+  switchTab('auction');
+  saveGame();
+  renderAll();
+}
+
+function settleAuctionLot(lotIndex) {
+  const lot = state.auctions[lotIndex];
+  if (!lot) return;
+  const pl = getPlayerById(lot.card.playerId);
+  const par = PARALLELS[lot.card.parallel];
+  // Комиссия Goldin 5%
+  const payout = Math.round(lot.currentBid * 0.95);
+  state.coins += payout;
+
+  if (payout > state.stats.bestSalePrice) {
+    state.stats.bestSalePrice = payout;
+    state.stats.bestSaleName = `${pl.name} (${par.name})`;
+  }
+
+  state.auctions.splice(lotIndex, 1);
+  playSfx('gavel');
+  showToast(`🔨 ПРОДАНО с молотка: ${pl.name} (${par.name}) за ${lot.currentBid} 🪙 (Выплата: +${payout} 🪙)!`, 'gold');
+  saveGame();
+  renderAll();
+}
+
+function fastForwardAuction(lotId) {
+  const idx = state.auctions.findIndex(x => x.lotId === lotId);
+  if (idx === -1) return;
+  const lot = state.auctions[idx];
+  lot.currentBid = lot.targetPrice;
+  lot.leader = BIDDER_NAMES[Math.floor(Math.random() * BIDDER_NAMES.length)];
+  settleAuctionLot(idx);
+}
+
+// Тик аукциона каждую секунду (с поддержкой Extended Bidding на последних 3 сек.)
+setInterval(() => {
+  if (state.auctions.length === 0) return;
+  let changed = false;
+
+  for (let i = state.auctions.length - 1; i >= 0; i--) {
+    const lot = state.auctions[i];
+    lot.secondsLeft--;
+    changed = true;
+
+    // Шанс новой ставки от покупателя
+    if (lot.currentBid < lot.targetPrice && Math.random() < 0.65) {
+      const step = Math.max(50, Math.round((lot.targetPrice - lot.currentBid) * (0.25 + Math.random() * 0.35)));
+      lot.currentBid = Math.min(lot.targetPrice, lot.currentBid + step);
+      lot.leader = BIDDER_NAMES[Math.floor(Math.random() * BIDDER_NAMES.length)];
+
+      // Снайпинг на последних 3 секундах -> Extended Bidding (+3 сек., до 2 раз)
+      if (lot.secondsLeft <= 3 && lot.extendedCount < 2) {
+        lot.secondsLeft = 3;
+        lot.extendedCount++;
+      }
+    }
+
+    if (lot.secondsLeft <= 0) {
+      settleAuctionLot(i);
+    }
+  }
+
+  if (changed && document.getElementById('view-auction').classList.contains('active')) {
+    renderAuctionView();
+  }
+  updateHudBadges();
+}, 1000);
+/* ==========================================================================
+   9. МАГАЗИН, ПРОФИЛЬ, РАДУГА И ОБУЧЕНИЕ КЕНА ГОЛДИНА
+   ========================================================================== */
+let activeBinderTeam = 'ARG';
+
+function switchTab(tabId) {
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+  document.querySelectorAll('.view-section').forEach(v => v.classList.toggle('active', v.id === `view-${tabId}`));
+  renderAll();
+}
+
+function openModal(id) {
+  if (id === 'modal-shop') renderShop();
+  if (id === 'modal-profile') renderProfile();
+  document.getElementById(id).classList.add('open');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+function buyBox(boxId) {
+  const box = [...SHOP_BOXES, ...TOPPS_SHOP_BOXES].find(b => b.id === boxId);
+  if (!box) return;
+  if (box.packType.startsWith('topps') && !state.toppsLicenseOwned) {
+    return showToast('Сначала приобретите Лицензию Topps EPL 26/27!', 'red');
+  }
+  if (state.coins < box.price) return showToast('Недостаточно монет!', 'red');
+  if (state.currentPack || state.packQueue.length > 0) {
+    return showToast('Сначала вскройте текущие паки на столе!', 'red');
+  }
+
+  state.coins -= box.price;
+  const generated = [];
+  for (let i = 0; i < box.packs; i++) {
+    generated.push(generatePack(box.packType, box.packs > 1, i));
+  }
+  state.currentPack = generated.shift();
+  state.packQueue = generated;
+
+  playSfx('snap');
+  closeModal('modal-shop');
+  switchTab('table');
+  showToast(`📦 Куплено: ${box.name}!`, 'gold');
+  saveGame();
+  renderAll();
+}
+
+function buySupply(supId) {
+  const sup = SHOP_SUPPLIES.find(s => s.id === supId);
+  if (!sup) return;
+  if (state.coins < sup.price) return showToast('Недостаточно монет!', 'red');
+  state.coins -= sup.price;
+  state[sup.id] += sup.qty;
+  playSfx('snap');
+  showToast(`🛡️ Куплено: ${sup.name}`);
+  saveGame();
+  renderShop();
+  updateHudBadges();
+}
+
+const GRANT_COOLDOWN_MS = 24 * 60 * 60 * 1000;
+function claimEmergencyGrant() {
+  const now = Date.now();
+  const elapsed = now - (state.lastGrantTime || 0);
+  if (elapsed < GRANT_COOLDOWN_MS) {
+    return showToast('Грант уже получен! Возвращайтесь через 24 часа.', 'red');
+  }
+  state.lastGrantTime = now;
+  state.coins += 1500;
+  playSfx('hit');
+  showToast('💼 Ежедневный грант от Ken Goldin зачислен: +1 500 🪙!', 'gold');
+  saveGame();
+  renderShop();
+  updateHudBadges();
+}
+
+function toggleSound() {
+  state.sound = !state.sound;
+  document.getElementById('btn-sound').textContent = state.sound ? '🔊' : '🔇';
+  saveGame();
+}
+
+function setStudioMat(matId) {
+  if (!state.unlockedMats.includes(matId)) return;
+  state.mat = matId;
+  saveGame();
+  renderProfile();
+  applyThemeAndMat();
+}
+
+function setStudioTheme(themeId) {
+  if (!state.unlockedThemes.includes(themeId)) return;
+  state.theme = themeId;
+  saveGame();
+  renderProfile();
+  applyThemeAndMat();
+}
+
+function applyThemeAndMat() {
+  document.body.setAttribute('data-theme', state.theme);
+  const matEl = document.getElementById('studio-mat');
+  matEl.setAttribute('data-mat', state.mat);
+  document.getElementById('mat-watermark').textContent = `PRIZM BREAK STUDIO • ${state.mat.toUpperCase()} MAT`;
+}
+
+function openRainbowModal(playerId) {
+  const pl = getPlayerById(playerId);
+  if (!pl) return;
+  const isTopps = pl.collection === 'topps';
+  const colParallels = Object.values(PARALLELS).filter(par => isTopps ? par.col === 'topps' : !par.col);
+  const hitList = state.rainbow[playerId] || [];
+  document.getElementById('rainbow-title').textContent = `🌈 Шкала Радуги: ${pl.flag} ${pl.name} (#${isTopps ? pl.id - 100 : pl.id})`;
+  const body = document.getElementById('rainbow-body');
+  body.innerHTML = colParallels.map(par => {
+    const unlocked = hitList.includes(par.id);
+    return `
+      <div style="padding:8px; border-radius:9px; border:1px solid ${unlocked ? 'var(--gold)' : 'rgba(255,255,255,0.08)'}; background:${unlocked ? 'rgba(251,191,36,0.14)' : 'rgba(0,0,0,0.3)'}; opacity:${unlocked ? '1' : '0.45'};">
+        <div style="font-size:11.5px; font-weight:800; color:${unlocked ? '#fde047' : '#9ca3af'};">${unlocked ? '✅' : '🔒'} ${par.name}</div>
+        <div style="font-size:10px; color:var(--text-muted); margin-top:2px;">${par.printRun ? `Тираж /${par.printRun}` : 'Безлимит / SSP'}</div>
+      </div>`;
+  }).join('');
+  openModal('modal-rainbow');
+}
+
+function exportSaveCode() {
+  try {
+    const code = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+    navigator.clipboard.writeText(code);
+    showToast('📋 Код сейфа скопирован в буфер обмена!');
+  } catch (e) {
+    showToast('Ошибка экспорта сейфа', 'red');
+  }
+}
+
+function importSaveCode() {
+  const code = prompt('Вставьте сохранённый код сейфа коллекционера:');
+  if (!code) return;
+  try {
+    const parsed = JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
+    if (parsed && typeof parsed.coins === 'number') {
+      state = Object.assign({}, JSON.parse(JSON.stringify(defaultState)), parsed);
+      saveGame();
+      applyThemeAndMat();
+      renderAll();
+      showToast('📥 Сейф успешно загружен!', 'gold');
+    }
+  } catch (e) {
+    showToast('Неверный код сейфа!', 'red');
+  }
+}
+
+/* --- КЕН ГОЛДИН: ОБУЧЕНИЕ --- */
+const TUTORIAL_STEPS = [
+  {
+    text: 'Привет! Я Кен Голдин, основатель Goldin Auctions. Я подарил тебе стартовый Hobby Pack на 10 карт и набор протекторов. Нажми на пак на столе, чтобы вскрыть фольгу!',
+    btn: 'Понятно, вскрываю!'
+  },
+  {
+    text: 'Отлично! Внутри 7 базовых звёзд и 3 карты из Хит-зоны. Запомни правило №1: на редкие параллели и автографы обязательно надевай Слив, Топлоадер или Магнит One-Touch!',
+    btn: 'Далее →'
+  },
+  {
+    text: 'Обычную базу отправляй в Альбом (100 слотов) кнопкой внизу — дубли сразу продадутся за монеты. А карты тиражом ниже /50, Автографы, Кейс-хиты и 1/1 выставляй на Аукцион Goldin!',
+    btn: 'Далее →'
+  },
+  {
+    text: 'За закрытие каждой сборной и всех 100 карт ты получишь фирменные коврики на стол, фоны студии, ачивки и монеты. Удачной охоты за Black Finite 1/1!',
+    btn: 'Начать карьеру! 🏆'
+  }
+];
+
+function startTutorial(restart = false) {
+  if (restart) {
+    state.tutorialDone = false;
+    state.tutorialStep = 0;
+  }
+  document.getElementById('goldin-avatar-slot').innerHTML = GOLDIN_PORTRAIT_SVG;
+  renderTutorialStep();
+}
+
+function renderTutorialStep() {
+  const widget = document.getElementById('goldin-widget');
+  if (state.tutorialDone) {
+    widget.classList.remove('visible');
+    return;
+  }
+  const step = TUTORIAL_STEPS[state.tutorialStep] || TUTORIAL_STEPS[0];
+  document.getElementById('goldin-text').textContent = step.text;
+  document.getElementById('goldin-controls').innerHTML = `
+    <button class="mini-btn" onclick="closeTutorial()">Пропустить</button>
+    <button class="mini-btn auc" onclick="nextTutorialStep()">${step.btn}</button>
+  `;
+  widget.classList.add('visible');
+}
+
+function nextTutorialStep() {
+  if (state.tutorialStep < TUTORIAL_STEPS.length - 1) {
+    state.tutorialStep++;
+    renderTutorialStep();
+  } else {
+    closeTutorial();
+  }
+  saveGame();
+}
+
+function closeTutorial() {
+  state.tutorialDone = true;
+  document.getElementById('goldin-widget').classList.remove('visible');
+  saveGame();
+}
+
+function triggerGoldinComment(msg) {
+  const widget = document.getElementById('goldin-widget');
+  document.getElementById('goldin-avatar-slot').innerHTML = GOLDIN_PORTRAIT_SVG;
+  document.getElementById('goldin-text').textContent = msg;
+  document.getElementById('goldin-controls').innerHTML = `<button class="mini-btn auc" onclick="document.getElementById('goldin-widget').classList.remove('visible')">Отлично!</button>`;
+  widget.classList.add('visible');
+  setTimeout(() => { if (state.tutorialDone) widget.classList.remove('visible'); }, 6500);
+}
+/* ==========================================================================
+   10. РЕНДЕР ВСЕХ ВКЛАДОК И ЗАПУСК ИГРЫ
+   ========================================================================== */
+
+let activeBinderSection = 'base'; // base | inserts | numbered | autos | casehits
+let activeBinderCollection = 'panini'; // panini | topps
+let activeShopCollection = 'panini';   // panini | topps
+let activeToppsTeam = 'ARS';
+function buyToppsUnlock(type) {
+  if (type === 'license') {
+    if (state.toppsLicenseOwned) return;
+    if (state.coins < 12000) return showToast('Нужно 12 000 🪙 для покупки лицензии Topps АПЛ!', 'red');
+    state.coins -= 12000;
+    state.toppsLicenseOwned = true;
+    playSfx('hit');
+    showToast('📜 Лицензия Topps Flagship EPL 26/27 приобретена!', 'gold');
+  } else if (type === 'binder') {
+    if (state.toppsBinderOwned) return;
+    if (state.coins < 6000) return showToast('Нужно 6 000 🪙 для покупки Альбома Topps!', 'red');
+    state.coins -= 6000;
+    state.toppsBinderOwned = true;
+    playSfx('hit');
+    showToast('📕 Коллекционный Альбом Topps 26/27 приобретён!', 'gold');
+  }
+  saveGame();
+  renderAll();
+  renderShop();
+}
+
+function updateHudBadges() {
+  if (state.playerName) document.getElementById('hud-player-name').textContent = state.playerName;
+    const paniniCount = Object.keys(state.binder).filter(id => Number(id) <= 100).length;
+  const toppsCount = Object.keys(state.binder).filter(id => Number(id) >= 101).length;
+  const binderCount = paniniCount + toppsCount;
+  const maxSlots = state.toppsBinderOwned ? 200 : 100;
+  const maxTeams = state.toppsBinderOwned ? 20 : 10;
+  const teamsClosed = Object.keys(state.completedTeams).length;
+  let rank = 'Новичок Хобби';
+  if (binderCount >= 200) rank = '👑 Легенда Коллекций';
+  else if (paniniCount >= 100 || toppsCount >= 100) rank = '🏆 Чемпион Сета';
+  else if (binderCount >= 50) rank = '🏛️ Мастер Брейков';
+  else if (binderCount >= 25) rank = '⚡ Охотник за Призмами';
+  document.getElementById('hud-rank-label').textContent = `${rank} • Команды: ${teamsClosed}/${maxTeams}`;
+  document.getElementById('hud-coins').textContent = state.coins.toLocaleString('ru-RU');
+  document.getElementById('hud-sleeves').textContent = state.sleeves;
+  document.getElementById('hud-toploaders').textContent = state.toploaders;
+  document.getElementById('hud-onetouch').textContent = state.onetouch;
+
+  const badgeTable = document.getElementById('badge-table');
+  const stackLen = (state.packStack || []).length;
+  const tableTotal = state.desk.length + stackLen;
+  badgeTable.style.display = tableTotal > 0 ? 'inline-block' : 'none';
+  badgeTable.textContent = tableTotal;
+
+  document.getElementById('badge-binder').textContent = `${binderCount}/${maxSlots}`; 
+  document.getElementById('badge-showcase').textContent = state.showcase.length;
+
+  const badgeAuc = document.getElementById('badge-auction');
+  badgeAuc.style.display = state.auctions.length > 0 ? 'inline-block' : 'none';
+  badgeAuc.textContent = state.auctions.length;
+
+   const hasBaseOnDesk = (state.packStack || []).some(item => isBaseCard(item.card) && !item.card.isRedemption);
+  document.getElementById('btn-auto-binder').disabled = !hasBaseOnDesk;
+
+  const btnNext = document.getElementById('btn-next-pack');
+  if (!state.currentPack && stackLen === 0 && state.packQueue.length > 0) {
+    btnNext.style.display = 'inline-flex';
+    btnNext.textContent = `📦 Следующий пак из бокса (${state.packQueue.length} ост.)`;
+  } else {
+    btnNext.style.display = 'none';
+  }
+}
+function renderTable() {
+  const area = document.getElementById('table-area');
+  const title = document.getElementById('table-status-title');
+  const sub = document.getElementById('table-status-sub');
+  const qInd = document.getElementById('box-queue-indicator');
+
+  // Если вдруг от старого сохранения остались карты в state.desk, переносим их в стопку
+  if (state.desk && state.desk.length > 0) {
+    if (!state.packStack) state.packStack = [];
+    while (state.desk.length > 0) {
+      const c = state.desk.shift();
+      state.packStack.push({ card: c, index: state.packStack.length + 1, total: state.packStack.length + 1 });
+    }
+  }
+
+  const totalQueued = (state.currentPack ? 1 : 0) + state.packQueue.length;
+  if (totalQueued > 1) {
+    qInd.style.display = 'flex';
+    document.getElementById('box-queue-text').textContent = `В боксе осталось паков: ${totalQueued}`;
+  } else {
+    qInd.style.display = 'none';
+  }
+
+    // 1. Закрытый пак на столе
+  if (state.currentPack) {
+    const pk = state.currentPack;
+    const isToppsPk = pk.type.startsWith('topps');
+    const label = isToppsPk
+      ? 'TOPPS FLAGSHIP (12 КАРТ АПЛ)'
+      : pk.type === 'choice' ? 'CHOICE PACK (6 ХИТОВ)' : pk.type === 'blaster' ? 'BLASTER PACK (4 КАРТЫ)' : 'HOBBY PACK (10 КАРТ)';
+    title.textContent = 'Пак на столе готов к вскрытию';
+    sub.textContent = 'Нажмите на пак по центру, чтобы разрезать упаковку';
+    area.innerHTML = `
+      <div class="pack-visual ${isToppsPk ? 'topps_pack' : pk.type}" onclick="ripCurrentPack()">
+        <div class="pack-crimp"></div>
+        <div style="text-align:center;">
+          <div style="font-size:11px; letter-spacing:2px; color:${isToppsPk ? '#fda4af' : 'var(--cyan)'}; font-weight:800;">${isToppsPk ? 'TOPPS OFFICIAL' : 'PANINI'}</div>
+          <div style="font-size:24px; font-weight:900; letter-spacing:1px; margin:4px 0; background:${isToppsPk ? 'linear-gradient(90deg,#fff,#f43f5e,#fbbf24)' : 'linear-gradient(90deg,#fff,#00f2fe,#fbbf24)'}; -webkit-background-clip:text; -webkit-text-fill-color:transparent;">${isToppsPk ? 'FLAGSHIP' : 'PRIZM'}</div>
+          <div style="font-size:10.5px; color:#cbd5e1; font-weight:700;">${isToppsPk ? 'PREMIER LEAGUE 2026/27' : 'FIFA WORLD CUP 2026™'}</div>
+        </div>
+        <div style="background:rgba(0,0,0,0.55); border:1px solid rgba(255,255,255,0.18); padding:6px 12px; border-radius:8px; font-size:11px; font-weight:800; color:var(--gold);">
+          ${label}
+        </div>
+        <div style="font-size:11.5px; color:#93c5fd; font-weight:700;">👆 Нажми, чтобы вскрыть</div>
+        <div class="pack-crimp"></div>
+      </div>`;
+    return;
+  }
+
+  // 2. СТОПКА КАРТ (ВСЕ КАРТЫ ОСТАЮТСЯ В СТОПКЕ ПО ОЧЕРЕДИ!)
+  if (state.packStack && state.packStack.length > 0) {
+    const current = state.packStack[0];
+    const c = current.card;
+    const hasBaseLeft = state.packStack.some(x => isBaseCard(x.card) && !x.card.isRedemption);
+    const isHitZone = !isBaseCard(c) || c.isRedemption;
+    const hasInsertsLeft = state.packStack.some(x => isNonRareInsertOrPrizm(x.card)); 
+    const aucOnly = isAuctionOnly(c);
+
+    title.textContent = isHitZone
+      ? `🔥 ХИТ-ЗОНА! Карта ${current.index} из ${current.total}`
+      : `Стопка пака: Карта ${current.index} из ${current.total}`;
+    sub.textContent = 'Решите, куда отправить верхнюю карту, чтобы открыть следующую';
+
+    const sellOrAucBtn = c.isRedemption
+      ? `<button class="btn btn-gold" style="width:100%; justify-content:center;" onclick="stackRedeem()">🎟️ Активировать ваучер ${getCollectionOfCard(c) === 'topps' ? 'Topps' : 'Panini'}</button>`
+      : aucOnly
+        ? `<button class="btn btn-gold" style="flex:1; justify-content:center;" onclick="stackToAuction()">🔨 На Аукцион Goldin</button>`
+        : `<button class="btn btn-emerald" style="flex:1; justify-content:center;" onclick="stackQuickSell()">⚡ Продать +${getQuickSellPrice(c)} 🪙</button>`;
+
+    area.innerHTML = `
+      <div class="stack-stage">
+        <div style="font-size:11px; font-weight:800; color:${isHitZone ? 'var(--gold)' : 'var(--cyan)'}; background:rgba(0,0,0,0.5); padding:4px 12px; border-radius:99px; border:1px solid rgba(255,255,255,0.12);">
+          ${isHitZone ? '⚡ ХИТ-ЗОНА' : '📦 БАЗА'} • В стопке осталось: ${state.packStack.length} шт.
+        </div>
+
+        <div class="stack-pile">
+          ${state.packStack.length > 2 ? '<div class="stack-shadow-2"></div>' : ''}
+          ${state.packStack.length > 1 ? '<div class="stack-shadow-1"></div>' : ''}
+          <div class="stack-top">
+            ${renderCardHTML(c, false)}
+          </div>
+        </div>
+
+        <!-- ПАНЕЛЬ РЕШЕНИЯ ДЛЯ ТЕКУЩЕЙ ВЕРХНЕЙ КАРТЫ -->
+        <div style="display:flex; flex-direction:column; gap:6px; width:100%; max-width:300px; margin-top:4px;">
+          ${!c.isRedemption ? `
+                        <div style="font-size:10.5px; text-align:center; color:#93c5fd; font-weight:700;">
+              Защита: ${c.protection === 'none' ? 'Нет (голая карта)' : c.protection === 'sleeve' ? '🛡️ Пенни-слив' : c.protection === 'sleeve_toploader' ? '🛡️+🧊 Слив + Топлоадер' : '🧲 Магнитный One-Touch UV'}
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:5px;">
+              <button class="mini-btn prot" style="padding:7px 4px;" ${c.protection !== 'none' ? 'disabled' : ''} onclick="stackProtect('sleeve')">🛡️ Слив</button>
+              <button class="mini-btn prot" style="padding:7px 4px;" ${c.protection !== 'sleeve' ? 'disabled' : ''} onclick="stackProtect('toploader')">🧊 Топл</button>
+              <button class="mini-btn prot" style="padding:7px 4px;" ${c.protection !== 'none' ? 'disabled' : ''} onclick="stackProtect('onetouch')">🧲 1-Touch</button>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-primary" style="flex:1; justify-content:center;" onclick="stackToBinder()">📖 В Альбом</button>
+              <button class="btn" style="flex:1; justify-content:center;" onclick="stackToShowcase()">🏆 На Витрину</button>
+            </div>
+            <div style="display:flex; gap:6px;">
+              ${sellOrAucBtn}
+            </div>
+          ` : sellOrAucBtn}
+
+          ${hasBaseLeft ? `
+            <button class="btn" style="width:100%; justify-content:center; border-color:var(--gold); color:var(--gold); margin-top:2px;" onclick="skipBaseToHitZone()">
+              ⏩ Промотать всю базу до Хит-зоны
+            </button>` : ''}
+            ${hasInsertsLeft ? `
+            <button class="btn" style="width:100%; justify-content:center; border-color:var(--cyan); color:var(--cyan); margin-top:2px;" onclick="autoSortInsertsToBinder()">
+              ✨ Убрать все нередкие призмы/инсерты в Альбом
+            </button>` : ''}
+        </div>
+      </div>`;
+    return;
+  }
+
+  // 3. Пустой стол
+  title.textContent = 'Стол коллекционера пуст';
+  sub.textContent = state.packQueue.length > 0 ? 'Откройте следующий пак из купленного бокса!' : 'Загляните в Магазин, чтобы взять новый пак или бокс';
+  area.innerHTML = `
+    <div style="text-align:center; color:var(--text-muted); display:flex; flex-direction:column; align-items:center; gap:10px; margin:auto;">
+      <div style="font-size:38px;">🎴</div>
+      <div style="font-size:13px;">Все карты из пака разобраны!</div>
+      ${state.packQueue.length > 0
+        ? `<button class="btn btn-primary" onclick="openNextQueuedPack()">📦 Открыть следующий пак (${state.packQueue.length})</button>`
+        : `<button class="btn btn-gold" onclick="openModal('modal-shop')">🛒 Открыть Магазин паков</button>`}
+    </div>`;
+}
+function renderBinder() {
+  const secBar = document.getElementById('binder-sections-bar');
+  const teamsBar = document.getElementById('binder-teams-bar');
+  const headerEl = document.getElementById('binder-section-header');
+  const grid = document.getElementById('binder-grid');
+  const colBar = document.getElementById('binder-col-switch');
+  const paniniBaseCount = Object.keys(state.binder).filter(id => Number(id) <= 100).length;
+  const toppsBaseCount = Object.keys(state.binder).filter(id => Number(id) >= 101).length;
+  colBar.innerHTML = `
+    <button class="col-btn panini ${activeBinderCollection === 'panini' ? 'active' : ''}" onclick="activeBinderCollection='panini'; renderBinder();">
+      🏆 Panini ЧМ-26 (${paniniBaseCount}/100)
+    </button>
+    <button class="col-btn topps ${activeBinderCollection === 'topps' ? 'active' : ''}" onclick="activeBinderCollection='topps'; renderBinder();">
+      🏴󠁧󠁢󠁥󠁮󠁧󠁿 Topps АПЛ 26/27 (${toppsBaseCount}/100)
+    </button>
+  `;
+  if (activeBinderCollection === 'topps' && !state.toppsBinderOwned) {
+    secBar.innerHTML = '';
+    teamsBar.style.display = 'none';
+    headerEl.textContent = '';
+    grid.innerHTML = `
+      <div style="grid-column:1/-1; text-align:center; padding:32px 14px; display:flex; flex-direction:column; align-items:center; gap:10px;">
+        <div style="font-size:38px;">📕</div>
+        <strong style="font-size:15px; color:#fda4af;">Альбом Topps Flagship EPL 26/27 закрыт</strong>
+        <p style="font-size:12px; color:var(--text-muted); max-width:290px;">Купите фирменный альбом для хранения 100 карт клубов АПЛ в Магазине за 6 000 🪙.</p>
+        <button class="btn btn-primary" onclick="activeShopCollection='topps'; openModal('modal-shop');">🛒 Перейти в Магазин</button>
+      </div>`;
+    return;
+  }
+  // Авто-перенос не-базовых карт из слота "База", если они попали туда в прошлой версии
+  Object.keys(state.binder).forEach(pid => {
+    const c = state.binder[pid];
+    if (c && !isBaseCard(c)) {
+      if (!state.specialBinder) state.specialBinder = {};
+      state.specialBinder[getBinderSpecKey(c)] = c;
+      delete state.binder[pid];
+    }
+  });
+  const isToppsCol = activeBinderCollection === 'topps';
+  const colTeams = isToppsCol ? TOPPS_TEAMS : TEAMS;
+  const colPlayers = ALL_PLAYERS.filter(p => p.collection === activeBinderCollection);
+  let curTeamId = isToppsCol ? activeToppsTeam : activeBinderTeam;
+  if (!colTeams.some(t => t.id === curTeamId)) curTeamId = colTeams[0].id;
+  const specList = Object.values(state.specialBinder || {}).filter(c => getCollectionOfCard(c) === activeBinderCollection);
+  const insertCards = specList.filter(c => {
+    const p = PARALLELS[c.parallel];
+    return p && !p.isAuto && !p.isCaseHit && p.printRun === null && !isBaseCard(c);
+  });
+  const numberedCards = specList.filter(c => {
+    const p = PARALLELS[c.parallel];
+    return p && !p.isAuto && !p.isCaseHit && p.printRun !== null && p.printRun > 1;
+  });
+  const autoCards = specList.filter(c => PARALLELS[c.parallel] && PARALLELS[c.parallel].isAuto);
+  const caseHitCards = specList.filter(c => {
+    const p = PARALLELS[c.parallel];
+    return p && (p.isCaseHit || p.printRun === 1);
+  });
+  const baseColCount = isToppsCol ? toppsBaseCount : paniniBaseCount;
+  const sections = [
+    { id: 'base', label: `📖 База (${baseColCount}/100)` },     
+    { id: 'inserts', label: `✨ Призмы и Инсерты (${insertCards.length})` },
+    { id: 'numbered', label: `🔢 Тиражные (${numberedCards.length})` },
+    { id: 'autos', label: `✍️ Автографы (${autoCards.length})` },
+    { id: 'casehits', label: `💎 Кейс-хиты & 1/1 (${caseHitCards.length})` }
+  ];
+
+  secBar.innerHTML = sections.map(s => `
+    <button class="sec-pill ${activeBinderSection === s.id ? 'active' : ''}" onclick="activeBinderSection='${s.id}'; renderBinder();">
+      ${s.label}
+    </button>
+  `).join('');
+
+  if (activeBinderSection === 'base') {
+    teamsBar.style.display = 'flex';
+    headerEl.textContent = 'Базовый сет (строго Base-карты 1–100). Закройте сборную для получения коврика и монет!';
+    teamsBar.innerHTML = colTeams.map(t => {
+      const tPlayers = colPlayers.filter(p => p.teamId === t.id);
+      const count = tPlayers.filter(p => Boolean(state.binder[p.id])).length;
+      const isDone = count === tPlayers.length;
+      const clickJs = isToppsCol ? `activeToppsTeam='${t.id}';` : `activeBinderTeam='${t.id}';`;
+      return `
+        <button class="team-pill ${curTeamId === t.id ? 'active' : ''} ${isDone ? 'done' : ''}" onclick="${clickJs} renderBinder();">
+          <span>${t.flag}</span>
+          <span>${t.name}</span>
+          <b>(${count}/${tPlayers.length})</b>
+        </button>`;
+    }).join('');
+    const teamPlayers = colPlayers.filter(p => p.teamId === curTeamId); 
+    grid.innerHTML = teamPlayers.map(pl => {
+      const maxRainbow = isToppsCol ? 11 : 21;
+      const card = state.binder[pl.id];
+      const rCount = (state.rainbow[pl.id] || []).length;
+      if (card) {
+        return `
+          <div style="display:flex; flex-direction:column; align-items:center; gap:5px; background:rgba(0,0,0,0.28); padding:6px; border-radius:12px;">
+            ${renderCardHTML(card, true)}
+            <button class="mini-btn sell" style="width:132px;" onclick="sellFromBaseBinder(${pl.id})">⚡ Продать +${getQuickSellPrice(card)} 🪙</button>
+            <button class="mini-btn" style="width:132px;" onclick="openRainbowModal(${pl.id})">🌈 Радуга (${rCount}/${maxRainbow})</button>
+          </div>`;
+      }
+      return `
+        <div style="display:flex; flex-direction:column; align-items:center; gap:5px; padding:6px;">
+          <div class="empty-slot" onclick="openRainbowModal(${pl.id})">
+            <div style="font-size:18px; margin-bottom:4px;">${pl.flag}</div>
+            <div style="font-weight:800; color:#9ca3af;">#${isToppsCol ? pl.id - 100 : pl.id} ${pl.name}</div>
+            <div style="font-size:10px; margin-top:3px;">${pl.pos} • Игровой #${pl.jersey}</div>
+            ${pl.isRC ? '<span style="color:#f87171; font-weight:800; font-size:9px; margin-top:2px;">ROOKIE CARD</span>' : ''}
+          </div>
+          <button class="mini-btn" style="width:132px;" onclick="openRainbowModal(${pl.id})">🌈 Радуга (${rCount}/${maxRainbow})</button>
+        </div>`;
+    }).join('');
+    return;
+  }
+
+    let listToShow = [];
+  if (activeBinderSection === 'numbered') {
+    teamsBar.style.display = 'flex';
+    teamsBar.innerHTML = colTeams.map(t => {
+      const tCount = numberedCards.filter(c => {
+        const pl = getPlayerById(c.playerId);
+        return pl && pl.teamId === t.id;
+      }).length;
+      const clickJs = isToppsCol ? `activeToppsTeam='${t.id}';` : `activeBinderTeam='${t.id}';`;
+      return `
+        <button class="team-pill ${curTeamId === t.id ? 'active' : ''}" onclick="${clickJs} renderBinder();">
+          <span>${t.flag}</span>
+          <span>${t.name}</span>
+          <b>(${tCount})</b>
+        </button>`;
+    }).join('');
+    headerEl.textContent = isToppsCol
+      ? '🔢 Тиражные параллели (/199 – /5) по выбранному клубу АПЛ'
+      : '🔢 Тиражные параллели (/199 – /5) по выбранной сборной';
+    listToShow = numberedCards.filter(c => {
+      const pl = getPlayerById(c.playerId);
+      return pl && pl.teamId === curTeamId;
+    });
+  } else {
+    teamsBar.style.display = 'none';
+    if (activeBinderSection === 'inserts') {
+      headerEl.textContent = '✨ Призмы и Инсерты без тиража (Silver Prizm, Red White Blue, Phenomenon Insert)';
+      listToShow = insertCards;
+    } else if (activeBinderSection === 'autos') {
+    headerEl.textContent = '✍️ Автографы (Prizm Signatures, Gold Vinyl Auto, Black Auto 1/1)';
+    listToShow = autoCards;
+  } else if (activeBinderSection === 'casehits') {
+    headerEl.textContent = '💎 Кейс-хиты (Color Blast, Manga SSP, Stained Glass) и карты 1/1';
+    listToShow = caseHitCards;
+  }
+}
+  if (listToShow.length === 0) {
+    grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:36px 12px; color:var(--text-muted); font-size:12.5px;">В этом разделе Альбома пока пусто. Нажимайте «📖 В Альбом» на соответствующих картах при открытии паков!</div>`;
+    return;
+  }
+
+  grid.innerHTML = listToShow.map(c => {
+    const pl = getPlayerById(c.playerId);
+    const specKey = getBinderSpecKey(c);
+    const sellBtn = isAuctionOnly(c)
+      ? `<button class="mini-btn auc" style="width:132px;" onclick="sellFromSpecialBinder('${specKey}')">🔨 На Аукцион Goldin</button>`
+      : `<button class="mini-btn sell" style="width:132px;" onclick="sellFromSpecialBinder('${specKey}')">⚡ Продать +${getQuickSellPrice(c)} 🪙</button>`;
+    return `
+      <div style="display:flex; flex-direction:column; align-items:center; gap:5px; background:rgba(0,0,0,0.28); padding:6px; border-radius:12px;">
+        ${renderCardHTML(c, true)}
+        ${sellBtn}
+        <button class="mini-btn" style="width:132px;" onclick="openRainbowModal(${pl.id})">🌈 Радуга игрока</button>
+      </div>`;
+  }).join('');
+}
+function renderShowcase() {
+  const grid = document.getElementById('showcase-grid');
+  if (state.showcase.length === 0) {
+    document.getElementById('showcase-value-total').textContent = 'Витрина пуста';
+    grid.innerHTML = `<div style="margin:auto; text-align:center; color:var(--text-muted);">Наденьте Слив, Топлоадер или One-Touch на редкую карту на столе и нажмите «🏆 На витрину»</div>`;
+    return;
+  }
+
+  let estTotal = 0;
+  grid.innerHTML = state.showcase.map(c => {
+    const par = PARALLELS[c.parallel];
+    const val = isAuctionOnly(c) ? Math.round((par.aucMin + par.aucMax) / 2) : getQuickSellPrice(c);
+    estTotal += val;
+    const actionBtn = isAuctionOnly(c)
+      ? `<button class="mini-btn auc" onclick="sendToAuction('${c.uid}', true)">🔨 На Аукцион Goldin</button>`
+      : `<button class="mini-btn sell" onclick="quickSellCard('${c.uid}', true)">⚡ Продать +${val} 🪙</button>`;
+
+    return `
+      <div class="desk-item">
+        ${renderCardHTML(c, false)}
+        <div class="desk-actions">
+          ${c.protection !== 'onetouch' ? `<button class="mini-btn prot" onclick="protectCard('${c.uid}','onetouch')">🧲 В One-Touch</button>` : ''}
+          <button class="mini-btn" onclick="returnShowcaseToBinder('${c.uid}')">📖 В Альбом</button>
+          ${actionBtn}
+        </div>
+      </div>`;
+  }).join('');
+
+  document.getElementById('showcase-value-total').textContent = `Ориентировочная оценка витрины: ~${estTotal.toLocaleString('ru-RU')} 🪙`;
+}
+function renderAuctionView() {
+  document.getElementById('bounty-desc').textContent = state.bounty ? state.bounty.label : 'Нет активных заявок';
+  const slotsEl = document.getElementById('auction-slots');
+  const html = [];
+
+  for (let i = 0; i < 3; i++) {
+    const lot = state.auctions[i];
+    if (!lot) {
+      html.push(`
+        <div class="auc-card-box" style="justify-content:center; text-align:center; color:var(--text-muted); border-style:dashed;">
+          <div style="font-size:28px; margin-bottom:6px;">🔨</div>
+          <div style="font-weight:700; font-size:13px;">Свободный слот лота #${i + 1}</div>
+          <div style="font-size:11px; margin-top:4px; max-width:210px;">Отправьте карту тиражом &lt; /50, Автограф, Кейс-хит или 1/1 со Стола или Витрины</div>
+        </div>`);
+    } else {
+      html.push(`
+        <div class="auc-card-box">
+          <div style="width:100%; display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="font-size:11px; font-weight:800; color:var(--gold);">ЛОТ #${i + 1} ${lot.isBountyMatch ? '• 🔥 BOUNTY +30%' : ''}</span>
+            ${lot.extendedCount > 0
+              ? `<span class="extended-badge">🔥 EXTENDED ${lot.secondsLeft}s</span>`
+              : `<span style="font-size:12px; font-weight:800; color:${lot.secondsLeft <= 5 ? '#f87171' : '#34d399'};">⏱ ${lot.secondsLeft} сек.</span>`}
+          </div>
+          ${renderCardHTML(lot.card, true)}
+          <div style="width:100%; text-align:center; margin-top:6px;">
+            <div style="font-size:11px; color:var(--text-muted);">Текущая ставка (${lot.leader}):</div>
+            <div style="font-size:17px; font-weight:900; color:var(--gold); margin:2px 0;">${lot.currentBid.toLocaleString('ru-RU')} 🪙</div>
+            <button class="btn btn-gold" style="width:100%; justify-content:center; padding:6px; font-size:11.5px; margin-top:4px;" onclick="fastForwardAuction('${lot.lotId}')">🔨 Удар молотка (Завершить)</button>
+          </div>
+        </div>`);
+    }
+  }
+  slotsEl.innerHTML = html.join('');
+}
+
+function renderShopToppsTab() {
+  const unlockHtml = `
+    <div class="shop-item" style="border-color:#f43f5e; background:rgba(244,63,94,0.1);">
+      <div style="font-size:13.5px; font-weight:900; color:#fda4af;">🔐 Допуск к коллекции Topps EPL 2026/27</div>
+      <div style="font-size:11.5px; color:#cbd5e1; line-height:1.35;">
+        Для открытия паков АПЛ нужна <b>Лицензия Topps</b>, а для хранения 100 клубных карт — <b>Фирменный Альбом Topps</b>.
+      </div>
+      <div style="display:flex; flex-direction:column; gap:6px; margin-top:4px;">
+        <button class="btn ${state.toppsLicenseOwned ? 'btn-emerald' : 'btn-gold'}" ${state.toppsLicenseOwned ? 'disabled' : ''} style="width:100%; justify-content:center;" onclick="buyToppsUnlock('license')">
+          ${state.toppsLicenseOwned ? '✅ Лицензия Topps EPL 26/27 куплена' : '📜 Купить Лицензию Topps (12 000 🪙)'}
+        </button>
+        <button class="btn ${state.toppsBinderOwned ? 'btn-emerald' : 'btn-primary'}" ${state.toppsBinderOwned ? 'disabled' : ''} style="width:100%; justify-content:center;" onclick="buyToppsUnlock('binder')">
+          ${state.toppsBinderOwned ? '✅ Альбом Topps 26/27 куплен' : '📕 Купить Альбом Topps 26/27 (6 000 🪙)'}
+        </button>
+      </div>
+    </div>`;
+  const boxesHtml = TOPPS_SHOP_BOXES.map(b => `
+    <div class="shop-item" style="opacity:${state.toppsLicenseOwned ? '1' : '0.55'};">
+      <div>
+        <span style="font-size:10px; font-weight:800; color:#fda4af; background:rgba(244,63,94,0.18); padding:2px 6px; border-radius:4px;">${b.tag}</span>
+        <div style="font-size:14.5px; font-weight:800; margin-top:6px;">${b.name}</div>
+        <div style="font-size:11.5px; color:var(--text-muted); margin-top:4px; line-height:1.35;">${b.desc}</div>
+      </div>
+      <button class="btn btn-gold" ${!state.toppsLicenseOwned ? 'disabled' : ''} style="width:100%; justify-content:center; margin-top:6px;" onclick="buyBox('${b.id}')">
+        ${state.toppsLicenseOwned ? `Купить за ${b.price.toLocaleString('ru-RU')} 🪙` : '🔒 Требуется Лицензия Topps'}
+      </button>
+    </div>`).join('');
+  return unlockHtml + boxesHtml;
+}
+function renderShop() {
+  document.getElementById('shop-col-switch').innerHTML = `
+    <button class="col-btn panini ${activeShopCollection === 'panini' ? 'active' : ''}" onclick="activeShopCollection='panini'; renderShop();">
+      🏆 Panini Prizm ЧМ-2026
+    </button>
+    <button class="col-btn topps ${activeShopCollection === 'topps' ? 'active' : ''}" onclick="activeShopCollection='topps'; renderShop();">
+      🏴󠁧󠁢󠁥󠁮󠁧󠁿 Topps Flagship АПЛ 26/27
+    </button>
+  `;
+  if (activeShopCollection === 'topps') {
+    document.getElementById('shop-boxes-grid').innerHTML = renderShopToppsTab();
+  } else {
+    document.getElementById('shop-boxes-grid').innerHTML = SHOP_BOXES.map(b => `
+      <div class="shop-item">
+        <div>
+          <span style="font-size:10px; font-weight:800; color:var(--cyan); background:rgba(0,242,254,0.12); padding:2px 6px; border-radius:4px;">${b.tag}</span>
+          <div style="font-size:14.5px; font-weight:800; margin-top:6px;">${b.name}</div>
+          <div style="font-size:11.5px; color:var(--text-muted); margin-top:4px; line-height:1.35;">${b.desc}</div>
+        </div>
+        <button class="btn btn-gold" style="width:100%; justify-content:center; margin-top:6px;" onclick="buyBox('${b.id}')">Купить за ${b.price.toLocaleString('ru-RU')} 🪙</button>
+      </div>`).join('');
+  }
+  document.getElementById('shop-supplies-grid').innerHTML = SHOP_SUPPLIES.map(s => `
+    <div class="shop-item">
+      <div>
+        <div style="font-size:13px; font-weight:800;">${s.name}</div>
+        <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">${s.desc}</div>
+      </div>
+      <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="buySupply('${s.id}')">${s.price} 🪙</button>
+    </div>`).join('');
+
+    const grantText = document.getElementById('grant-status-text');
+  const grantBtn = document.getElementById('grant-claim-btn');
+  const remaining = GRANT_COOLDOWN_MS - (Date.now() - (state.lastGrantTime || 0));
+  if (remaining <= 0) {
+    grantText.textContent = '💼 Ежедневный спонсорский грант от Ken Goldin доступен!';
+    grantBtn.disabled = false;
+    grantBtn.textContent = 'Получить +1 500 🪙';
+    } else {
+    const hrs = Math.floor(remaining / 3600000);
+    const mins = Math.floor((remaining % 3600000) / 60000);
+    const secs = Math.floor((remaining % 60000) / 1000);
+    grantText.textContent = `⏳ Следующий грант через ${hrs} ч. ${String(mins).padStart(2,'0')} м. ${String(secs).padStart(2,'0')} с.`;
+    grantBtn.disabled = true;
+    grantBtn.textContent = 'Получено';
+  }
+}
+setInterval(() => {
+  const shopModal = document.getElementById('modal-shop');
+  if (shopModal && shopModal.classList.contains('open')) {
+    const grantText = document.getElementById('grant-status-text');
+    const grantBtn = document.getElementById('grant-claim-btn');
+    if (grantText && grantBtn) {
+      const remaining = GRANT_COOLDOWN_MS - (Date.now() - (state.lastGrantTime || 0));
+      if (remaining <= 0) {
+        grantText.textContent = '💼 Ежедневный спонсорский грант от Ken Goldin доступен!';
+        grantBtn.disabled = false;
+        grantBtn.textContent = 'Получить +1 500 🪙';
+      } else {
+        const hrs = Math.floor(remaining / 3600000);
+        const mins = Math.floor((remaining % 3600000) / 60000);
+        const secs = Math.floor((remaining % 60000) / 1000);
+        grantText.textContent = `⏳ Следующий грант через ${hrs} ч. ${String(mins).padStart(2,'0')} м. ${String(secs).padStart(2,'0')} с.`;
+      }
+    }
+  }
+}, 1000);
+
+
+function renderProfile() {
+  const binderCount = Object.keys(state.binder).length;
+    const pName = state.playerName || 'Коллекционер';
+  document.getElementById('prof-title').textContent = binderCount >= 100 ? `👑 ${pName}: Абсолютный Чемпион (100/100)` : `👤 Профиль: ${pName}`;
+
+  document.getElementById('profile-stats-grid').innerHTML = `
+    <div class="shop-item"><span style="font-size:11px; color:var(--text-muted);">Вскрыто паков</span><strong style="font-size:16px;">${state.stats.packsOpened}</strong></div>
+    <div class="shop-item"><span style="font-size:11px; color:var(--text-muted);">Автографов / Кейс-хитов</span><strong style="font-size:16px; color:var(--cyan);">${state.stats.autosHit} / ${state.stats.caseHits}</strong></div>
+    <div class="shop-item"><span style="font-size:11px; color:var(--text-muted);">Выбито карт 1/1</span><strong style="font-size:16px; color:var(--gold);">${state.stats.oneOfOnes}</strong></div>
+    <div class="shop-item"><span style="font-size:11px; color:var(--text-muted);">Рекорд Goldin</span><strong style="font-size:12px; color:#34d399;">${state.stats.bestSalePrice} 🪙 (${state.stats.bestSaleName})</strong></div>`;
+
+  const allMats = [
+    { id: 'carbon', label: 'Карбоновый мат студии' },
+    ...ALL_TEAMS.map(t => ({ id: t.id, label: `${t.flag} ${t.matName}` })),
+    { id: 'prizm_neon', label: '⚡ Неоновый Prizm (25/100)' },
+    { id: 'champion_100', label: '👑 Золотой мат Чемпиона (100/100)' }
+  ];
+
+  document.getElementById('profile-mats-grid').innerHTML = allMats.map(m => {
+    const unlocked = state.unlockedMats.includes(m.id);
+    const active = state.mat === m.id;
+    return `<button class="btn ${active ? 'btn-gold' : ''}" ${!unlocked ? 'disabled' : ''} onclick="setStudioMat('${m.id}')">${unlocked ? (active ? '✅ ' : '') : '🔒 '}${m.label}</button>`;
+  }).join('');
+
+  const allThemes = [
+    { id: 'studio', label: 'Тёмная студия брейкера' },
+    { id: 'stadium', label: 'Ночной стадион ЧМ' },
+    { id: 'goldin', label: '🏛️ Зал Goldin Auctions (50/100)' },
+    { id: 'champion', label: '👑 Золотой фон Чемпиона (100/100)' }
+  ];
+  if (!state.unlockedThemes.includes('stadium')) state.unlockedThemes.push('stadium');
+
+  document.getElementById('profile-themes-grid').innerHTML = allThemes.map(th => {
+    const unlocked = state.unlockedThemes.includes(th.id);
+    const active = state.theme === th.id;
+    return `<button class="btn ${active ? 'btn-primary' : ''}" ${!unlocked ? 'disabled' : ''} onclick="setStudioTheme('${th.id}')">${unlocked ? (active ? '✅ ' : '') : '🔒 '}${th.label}</button>`;
+  }).join('');
+
+    document.getElementById('profile-achievements-grid').innerHTML = ALL_TEAMS.map(t => {
+    const done = Boolean(state.completedTeams[t.id]);
+    return `
+      <div style="padding:8px 10px; border-radius:9px; border:1px solid ${done ? 'var(--gold)' : 'rgba(255,255,255,0.1)'}; background:${done ? 'rgba(251,191,36,0.12)' : 'rgba(0,0,0,0.28)'}; opacity:${done ? '1' : '0.5'}; font-size:11.5px;">
+        <strong>${done ? '🏅' : '🔒'} ${t.flag} ${t.name}</strong>
+        <div style="font-size:10px; color:var(--text-muted); margin-top:2px;">Награда: +${t.bonus} 🪙 и коврик</div>
+      </div>`;
+  }).join('');
+}
+
+function renderAll() {
+  updateHudBadges();
+  renderTable();
+  renderBinder();
+  renderShowcase();
+  renderAuctionView();
+}
+
+function completeStartScreen() {
+  const input = document.getElementById('start-name-input');
+  const val = (input.value || '').trim() || 'Алекс Громов';
+  state.playerName = val;
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('hud-player-name').textContent = val;
+  saveGame();
+  renderAll();
+  if (!state.tutorialDone) {
+    startTutorial(false);
+  }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  loadGame();
+  applyThemeAndMat();
+  document.getElementById('btn-sound').textContent = state.sound ? '🔊' : '🔇';
+
+  if (state.playerName) {
+    document.getElementById('start-screen').classList.add('hidden');
+    document.getElementById('hud-player-name').textContent = state.playerName;
+    renderAll();
+    if (!state.tutorialDone) {
+      startTutorial(false);
+    }
+  } else {
+    renderAll();
+  }
+});
+</script>
+</body>
+</html>
+
+
